@@ -17,28 +17,31 @@ nav_order: 6
 {% assign moment_photos = q.gallery | where: "category", "moments" %}
 
 <div class="qm-page">
-  <!-- 1. EDITORIAL MONOGRAPH MASTHEAD -->
-  <header class="qm-masthead">
-    <div class="qm-meta-bar">
-      <span>MONOGRAPH NO. 01</span>
-      <span>LIFE BEYOND ENGINEERING</span>
-      <span>{{ total_photos }} PLATES</span>
-    </div>
+  <!-- 1. FULL-BLEED ATMOSPHERIC MONOGRAPH MASTHEAD -->
+  <header class="qm-masthead qm-bleed-band" style="--qm-bg: url('{{ 'assets/img/others/IMG-20240127-WA0018.jpg' | relative_url }}');">
+    <div class="qm-band-backdrop" aria-hidden="true"></div>
+    <div class="qm-band-inner">
+      <div class="qm-meta-bar">
+        <span>MONOGRAPH NO. 01</span>
+        <span>LIFE BEYOND ENGINEERING</span>
+        <span>{{ total_photos }} PLATES</span>
+      </div>
 
-    <div class="qm-title-block">
-      <h1 class="qm-title">Quest</h1>
-      <p class="qm-epigraph">
-        On wandering unfamiliar streets, honoring a five-decade craft, and keeping quiet moments in light.
-      </p>
-    </div>
+      <div class="qm-title-block">
+        <h1 class="qm-title">Quest</h1>
+        <p class="qm-epigraph">
+          On wandering unfamiliar streets, honoring a five-decade craft, and keeping quiet moments in light.
+        </p>
+      </div>
 
-    <nav class="qm-index-links" aria-label="Page sections">
-      <a href="#qm-essays">I. Essays</a>
-      <span class="qm-sep">/</span>
-      <a href="#qm-plates">II. Plates ({{ total_photos }})</a>
-      <span class="qm-sep">/</span>
-      <a href="#qm-colophon">III. Off the Clock</a>
-    </nav>
+      <nav class="qm-index-links" aria-label="Page sections">
+        <a href="#qm-essays">I. Essays</a>
+        <span class="qm-sep">/</span>
+        <a href="#qm-plates">II. Plates ({{ total_photos }})</a>
+        <span class="qm-sep">/</span>
+        <a href="#qm-colophon">III. Off the Clock</a>
+      </nav>
+    </div>
   </header>
 
   <!-- 2. EDITORIAL DIPTYCH SPREAD -->
@@ -64,7 +67,7 @@ nav_order: 6
     </figure>
   </section>
 
-  <!-- 3. TWO-CHAPTER EDITORIAL ESSAYS -->
+  <!-- 3. ESSAY I: PERSPECTIVES -->
   <section id="qm-essays" class="qm-essays">
     <div class="qm-essay-row">
       <div class="qm-essay-aside">
@@ -83,60 +86,68 @@ nav_order: 6
         </p>
       </div>
     </div>
+  </section>
 
-    <hr class="qm-hairline">
-
-    <!-- ROLLING GALLERY RIBBON I · TRAVELS (glides left, hover to pause) -->
-    <div class="qm-reel-wrap" aria-label="Rolling travel photographs">
-      <div class="qm-reel">
-        <div class="qm-reel-track qm-reel-left">
-          {% for item in travel_photos %}
-            {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
-            <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}">
-              <div class="qm-reel-img">
-                <img src="{{ img_url }}" alt="{{ item.caption | default: 'Travel moment' }}" loading="lazy">
-              </div>
-              <figcaption>{{ item.caption }}</figcaption>
-            </figure>
-          {% endfor %}
-          {% for item in travel_photos %}
-            {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
-            <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}" aria-hidden="true">
-              <div class="qm-reel-img">
-                <img src="{{ img_url }}" alt="" loading="lazy">
-              </div>
-              <figcaption>{{ item.caption }}</figcaption>
-            </figure>
-          {% endfor %}
-        </div>
+  <!-- FULL-BLEED ROLLING REEL I · TRAVELS -->
+  <section class="qm-reel-band qm-bleed-band" aria-label="Rolling travel photographs">
+    <div class="qm-reel">
+      <div class="qm-reel-track qm-reel-left">
+        {% for item in travel_photos %}
+          {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+          <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}">
+            <div class="qm-reel-img">
+              <img src="{{ img_url }}" alt="{{ item.caption | default: 'Travel moment' }}" loading="lazy">
+            </div>
+            <figcaption>{{ item.caption }}</figcaption>
+          </figure>
+        {% endfor %}
+        {% for item in travel_photos %}
+          {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+          <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}" aria-hidden="true">
+            <div class="qm-reel-img">
+              <img src="{{ img_url }}" alt="" loading="lazy">
+            </div>
+            <figcaption>{{ item.caption }}</figcaption>
+          </figure>
+        {% endfor %}
       </div>
-      <div class="qm-reel-caption">REEL I &middot; TRAVELS &middot; HOVER TO PAUSE &middot; CLICK ANY FRAME TO VIEW</div>
     </div>
+    <div class="qm-reel-caption">REEL I &middot; TRAVELS &middot; HOVER TO PAUSE &middot; CLICK ANY FRAME TO VIEW</div>
+  </section>
 
-    <hr class="qm-hairline">
-
-    <div class="qm-essay-row">
-      <div class="qm-essay-aside">
-        <span class="qm-numeral">II.</span>
-        <h2 class="qm-essay-title">Make Fresh,<br>Sell Fresh</h2>
-        <div class="qm-ledger">
-          <div><span>LEGACY</span><strong>50+ Years</strong></div>
-          <div><span>ANALYSIS</span><strong>2 Yrs Sales Data</strong></div>
-          <div><span>FOCUS</span><strong>New Packaging</strong></div>
+  <!-- 4. FULL-BLEED ATMOSPHERIC CHAPTER II: MAKE FRESH, SELL FRESH -->
+  <section class="qm-scenic-chapter qm-bleed-band" style="--qm-bg: url('{{ 'assets/img/others/IMG-20240127-WA0002.jpg' | relative_url }}');">
+    <div class="qm-band-backdrop" aria-hidden="true"></div>
+    <svg class="qm-arc-ornament" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+      <circle cx="180" cy="180" r="165" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 6" opacity="0.35"/>
+      <circle cx="180" cy="180" r="118" stroke="currentColor" stroke-width="0.8" opacity="0.28"/>
+      <circle cx="180" cy="180" r="72" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.24"/>
+      <circle cx="298" cy="180" r="3" fill="currentColor" opacity="0.75"/>
+    </svg>
+    <div class="qm-band-inner">
+      <div class="qm-essay-row qm-on-dark">
+        <div class="qm-essay-aside">
+          <span class="qm-numeral">II.</span>
+          <h2 class="qm-essay-title">Make Fresh,<br>Sell Fresh</h2>
+          <div class="qm-ledger">
+            <div><span>LEGACY</span><strong>50+ Years</strong></div>
+            <div><span>ANALYSIS</span><strong>2 Yrs Sales Data</strong></div>
+            <div><span>FOCUS</span><strong>New Packaging</strong></div>
+          </div>
         </div>
-      </div>
-      <div class="qm-essay-body">
-        <p class="qm-dropcap">
-          The challenges posed by the COVID pandemic became an unexpected opportunity to tap into my entrepreneurial spirit. Stepping into the shoes of my family&rsquo;s business, which has thrived for five decades, was no small feat &mdash; especially while navigating the expectations of my father&rsquo;s loyal customers.
-        </p>
-        <p>
-          I realized that success seldom comes easily, yet it is possible to move past obstacles and learn from them with the right attitude. Leveraging data analysis, I examined two years of sales records to identify our most popular products. Centered on freshness and quality, I coined the slogan <em>&ldquo;Make Fresh, Sell Fresh&rdquo;</em> and introduced new packaging techniques &mdash; earning stronger feedback from both customers and our team.
-        </p>
+        <div class="qm-essay-body">
+          <p class="qm-dropcap">
+            The challenges posed by the COVID pandemic became an unexpected opportunity to tap into my entrepreneurial spirit. Stepping into the shoes of my family&rsquo;s business, which has thrived for five decades, was no small feat &mdash; especially while navigating the expectations of my father&rsquo;s loyal customers.
+          </p>
+          <p>
+            I realized that success seldom comes easily, yet it is possible to move past obstacles and learn from them with the right attitude. Leveraging data analysis, I examined two years of sales records to identify our most popular products. Centered on freshness and quality, I coined the slogan <em>&ldquo;Make Fresh, Sell Fresh&rdquo;</em> and introduced new packaging techniques &mdash; earning stronger feedback from both customers and our team.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. CURATED PLATES GALLERY (DATA-DRIVEN FROM _data/quest.yml) -->
+  <!-- 5. CURATED PLATES GALLERY (DATA-DRIVEN FROM _data/quest.yml) -->
   <section id="qm-plates" class="qm-plates">
     <div class="qm-plates-head">
       <div>
@@ -185,62 +196,68 @@ nav_order: 6
         </figure>
       {% endfor %}
     </div>
-
-    <!-- ROLLING GALLERY RIBBON II · MOMENTS (glides right, hover to pause) -->
-    <div class="qm-reel-wrap qm-reel-spaced" aria-label="Rolling moments photographs">
-      <div class="qm-reel">
-        <div class="qm-reel-track qm-reel-right">
-          {% for item in moment_photos %}
-            {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
-            <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}">
-              <div class="qm-reel-img">
-                <img src="{{ img_url }}" alt="{{ item.caption | default: 'Moment' }}" loading="lazy">
-              </div>
-              <figcaption>{{ item.caption }}</figcaption>
-            </figure>
-          {% endfor %}
-          {% for item in moment_photos %}
-            {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
-            <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}" aria-hidden="true">
-              <div class="qm-reel-img">
-                <img src="{{ img_url }}" alt="" loading="lazy">
-              </div>
-              <figcaption>{{ item.caption }}</figcaption>
-            </figure>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="qm-reel-caption">REEL II &middot; MOMENTS &middot; HOVER TO PAUSE &middot; CLICK ANY FRAME TO VIEW</div>
-    </div>
   </section>
 
-  <!-- 5. QUIET CLOSING COLOPHON ("OFF THE CLOCK") -->
-  <section id="qm-colophon" class="qm-colophon">
-    <div class="qm-colophon-head">
-      <span class="qm-kicker">III. OFF THE CLOCK</span>
-      <h2 class="qm-section-heading">Quiet Rituals</h2>
+  <!-- FULL-BLEED ROLLING REEL II · MOMENTS -->
+  <section class="qm-reel-band qm-bleed-band" aria-label="Rolling moments photographs">
+    <div class="qm-reel">
+      <div class="qm-reel-track qm-reel-right">
+        {% for item in moment_photos %}
+          {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+          <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}">
+            <div class="qm-reel-img">
+              <img src="{{ img_url }}" alt="{{ item.caption | default: 'Moment' }}" loading="lazy">
+            </div>
+            <figcaption>{{ item.caption }}</figcaption>
+          </figure>
+        {% endfor %}
+        {% for item in moment_photos %}
+          {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+          <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}" aria-hidden="true">
+            <div class="qm-reel-img">
+              <img src="{{ img_url }}" alt="" loading="lazy">
+            </div>
+            <figcaption>{{ item.caption }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
     </div>
+    <div class="qm-reel-caption">REEL II &middot; MOMENTS &middot; HOVER TO PAUSE &middot; CLICK ANY FRAME TO VIEW</div>
+  </section>
 
-    <div class="qm-ritual-cols">
-      <div class="qm-ritual-col">
-        <h3>Painting</h3>
-        <p>Stepping away from screens to work slowly with color, light, and texture &mdash; a quiet exercise in patience.</p>
-      </div>
-      <div class="qm-ritual-col">
-        <h3>Cooking &amp; Baking</h3>
-        <p>Finding mindfulness in the craft of flavors, careful timing, and sharing something warm with people I care about.</p>
-      </div>
-      <div class="qm-ritual-col">
-        <h3>Reads &amp; Notes</h3>
-        <p>
-          Browse Kannada classics &amp; thrillers on <a href="{{ '/books/' | relative_url }}">My Reads &rarr;</a> or explore structured guides in my
-          <a href="https://anirudh-docs.gitbook.io/scrape-codebook" target="_blank" rel="noopener noreferrer">Scrape Codebook &rarr;</a>
+  <!-- 6. FULL-BLEED DUSK LANDSCAPE COLOPHON ("OFF THE CLOCK") -->
+  <section id="qm-colophon" class="qm-colophon qm-bleed-band" style="--qm-bg: url('{{ 'assets/img/others/IMG-20240127-WA0018.jpg' | relative_url }}');">
+    <div class="qm-band-backdrop qm-dusk-backdrop" aria-hidden="true"></div>
+    <div class="qm-band-inner qm-on-dark">
+      <div class="qm-colophon-head">
+        <span class="qm-kicker">III. OFF THE CLOCK</span>
+        <h2 class="qm-section-heading">Quiet Rituals</h2>
+        <p class="qm-colophon-lead">
+          The slower crafts that keep curiosity sharp &mdash; away from benchmarks, metrics, and screens.
         </p>
       </div>
-    </div>
 
-    <div class="qm-signoff">
-      <a href="{{ '/' | relative_url }}">&larr; Return to About</a>
+      <div class="qm-ritual-cols">
+        <div class="qm-ritual-col">
+          <h3>Painting</h3>
+          <p>Stepping away from screens to work slowly with color, light, and texture &mdash; a quiet exercise in patience.</p>
+        </div>
+        <div class="qm-ritual-col">
+          <h3>Cooking &amp; Baking</h3>
+          <p>Finding mindfulness in the craft of flavors, careful timing, and sharing something warm with people I care about.</p>
+        </div>
+        <div class="qm-ritual-col">
+          <h3>Reads &amp; Notes</h3>
+          <p>
+            Browse Kannada classics &amp; thrillers on <a href="{{ '/books/' | relative_url }}">My Reads &rarr;</a> or explore structured guides in my
+            <a href="https://anirudh-docs.gitbook.io/scrape-codebook" target="_blank" rel="noopener noreferrer">Scrape Codebook &rarr;</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="qm-signoff">
+        <a href="{{ '/' | relative_url }}">&larr; Return to About</a>
+      </div>
     </div>
   </section>
 </div>
