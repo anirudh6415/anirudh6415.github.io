@@ -1,16 +1,19 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet">
+
 <header>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      <a class="navbar-brand nav-wordmark-link" href="{{ '/' | relative_url }}" aria-label="Anirudh Iyengar Home">
-        <svg class="nav-wordmark-svg" viewBox="0 0 156 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Sanskrit-inspired Shirorekha (top bar) with subtle angled terminals -->
-          <path d="M4 7.5 L138 7.5 L135 10 L7 10 Z" fill="currentColor" opacity="0.92"/>
-          <!-- Accent Bindu (dot) at the end of the shirorekha -->
-          <circle cx="146" cy="8.75" r="2.6" fill="var(--global-theme-color)"/>
-          <!-- Clean geometric-serif stylized "anirudh" anchored to the top bar -->
-          <text x="7" y="27.5" fill="currentColor" font-family="'Cormorant Garamond', 'Playfair Display', Georgia, serif" font-size="25" font-weight="600" letter-spacing="2.2">anirudh</text>
-        </svg>
+      <a class="navbar-brand nav-wordmark-link" href="{{ '/' | relative_url }}" aria-label="Anirudh Iyengar Home" title="ಅನಿಸು · Anirudh Iyengar">
+        <span class="nav-kannada-sig">
+          <span class="nav-kannada-text">ಅನಿಸು</span>
+          <svg class="nav-sig-flourish" viewBox="0 0 110 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 8.5 C 28 3.5, 68 3.5, 96 6.8" stroke="var(--global-theme-color)" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="104" cy="6.5" r="2.2" fill="var(--global-theme-color)"/>
+          </svg>
+        </span>
       </a>
       <!-- Navbar Toggle -->
       <button
