@@ -3,15 +3,18 @@
  ******************************************************************************/
 
 :root {
-  --global-theme-color: #00369f;
-  --global-hover-color: #00369f;
-  --global-divider-color: #000000;
+  --global-bg-color: #fcfbf9;
+  --global-text-color: #1c1917;
+  --global-text-color-light: #68625a;
+  --global-theme-color: #c23b52;
+  --global-hover-color: #a62d43;
+  --global-divider-color: rgba(28, 25, 23, 0.12);
 }
 
 html[data-theme="dark"] {
   --global-theme-color: #e94f64;
   --global-hover-color: #e94f64;
-  --global-divider-color: #ffffff;
+  --global-divider-color: rgba(255, 255, 255, 0.14);
 }
 
 /* Kannada calligraphic signature logo ("ಅನಿಸು") in navbar (all pages) */
@@ -81,7 +84,7 @@ html[data-theme="dark"] {
 
     &:hover,
     &:focus {
-      background: rgba(0, 54, 159, 0.08);
+      background: rgba(194, 59, 82, 0.08);
       color: var(--global-theme-color);
     }
   }
@@ -267,7 +270,7 @@ html[data-theme="dark"] .sb-drawer {
 
   &:hover,
   &.is-active {
-    background: rgba(0, 54, 159, 0.08);
+    background: rgba(194, 59, 82, 0.08);
     color: var(--global-theme-color) !important;
   }
 
