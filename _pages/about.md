@@ -2,16 +2,12 @@
 layout: about
 title: about
 permalink: /
-subtitle: AI Capacity Engineer | ML | LLMs | CV | NLP
+subtitle: AI Capacity Engineer at eBay | Multimodal Reasoning, LLMs & Systems
 
 profile:
   align: right
   image: anirudh3.0.jpg
   image_circular: false # crops the image to make it circular
-  # more_info: >
-  #   <p>555 your office number</p>
-  #   <p>123 your address street</p>
-  #   <p>Your City, State 12345</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons
@@ -27,15 +23,15 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I’m `Anirudh Iyengar Kaniyar Narayana Iyengar`, currently working as an `AI Capacity Engineer at eBay`. I build and optimize large model systems for performance, reliability, and cost.
+I’m **Anirudh Iyengar Kaniyar Narayana Iyengar**, currently working as an **AI Capacity Engineer at eBay**, where I design and optimize large-scale model infrastructure for performance, reliability, and cost efficiency.
 
-I completed my `Master’s in Robotics and Autonomous Systems in Artificial Intelligence` at `Arizona State University`, where I worked on research publications and projects at [`CORAL Lab, ASU`](https://coral-lab-asu.github.io) involving `multimodal learning` and `vision-language reasoning`.
+I earned my **Master’s in Robotics and Autonomous Systems (Artificial Intelligence)** from **Arizona State University**, where I conducted research at [CORAL Lab, ASU](https://coral-lab-asu.github.io). My research focuses on **evidence-grounded multimodal reasoning**, **visual attribution over charts and diagrams**, and **structured tabular reasoning** with large language and vision-language models, with work published at **ACL 2026** (*DIAGRAMS*), **IJCNLP-AACL 2025** (*InterChart*), **EMNLP 2025 Findings** (*TABARD*), and on **arXiv** (*DRAGON*).
 
-My interests include `machine learning`, `large language models`, `computer vision`, and `data-driven systems`. I enjoy solving problems through clean design, careful experimentation, and efficient engineering.
+Broadly, I enjoy working at the intersection of **machine learning systems**, **LLMs**, **computer vision**, and **evaluation benchmarks**, turning open research questions into clean, reproducible engineering.
 
-Outside of work, I enjoy connecting with people from diverse backgrounds during my travels, learning from their stories and experiences. I also find joy in painting, cooking, and baking, which allow me to express creativity and mindfulness in simple ways.
+Outside of work, I love traveling and connecting with people from different walks of life, along with painting, cooking, and baking as quieter creative outlets.
 
-For a glimpse into my personal side, visit [**A peek into my life experiences..**](others/) <i class="fa fa-camera-retro fa-1x" aria-hidden="true"></i>
+For a glimpse beyond engineering, visit [**Quest: A peek into my life experiences**](others/) <i class="fa fa-camera-retro fa-1x" aria-hidden="true"></i>
 
-> Access my structured notes and guides here:  
+> Access my structured engineering notes and guides here:  
 > [Scrape Codebook →](https://anirudh-docs.gitbook.io/scrape-codebook){:target="\_blank"}

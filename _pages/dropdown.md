@@ -5,7 +5,7 @@ nav: true
 nav_order: 7
 dropdown: true
 children:
-  - title: projects
+  - title: Projects
     permalink: /projects/
   - title: divider
   - title: Scrape Codebook
