@@ -1,0 +1,279 @@
+---
+layout: default
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+{% assign all_books = site[page.collection] | where_exp: "item", "item.title != nil and item.title != ''" | sort: "date" | reverse %}
+{% assign total_count = all_books | size %}
+{% assign finished_count = 0 %}
+{% assign paused_count = 0 %}
+{% assign interested_count = 0 %}
+{% assign reviewed_count = 0 %}
+{% for b in all_books %}
+  {% assign st = b.status | downcase | strip %}
+  {% if st == "finished" %}{% assign finished_count = finished_count | plus: 1 %}{% endif %}
+  {% if st == "paused" %}{% assign paused_count = paused_count | plus: 1 %}{% endif %}
+  {% if st == "interested" %}{% assign interested_count = interested_count | plus: 1 %}{% endif %}
+  {% assign clean_body = b.content | strip_html | strip %}
+  {% if clean_body.size > 20 %}{% assign reviewed_count = reviewed_count | plus: 1 %}{% endif %}
+{% endfor %}
+
+<div class="mr-page">
+  <!-- 1. FULL-BLEED TACTILE READING BOARD HERO -->
+  <section class="mr-hero mr-bleed">
+    <div class="mr-hero-inner">
+      <div class="mr-hero-top">
+        <div class="mr-hero-copy">
+          <span class="mr-kicker">READING PINBOARD &middot; PERSONAL LIBRARY</span>
+          <h1 class="mr-title">{{ page.title }}</h1>
+          <p class="mr-quote">
+            &ldquo;Books are more than stories or facts &mdash; they&rsquo;re milestones of who we were when we read them.&rdquo;
+          </p>
+          <p class="mr-intro">
+            From Kannada literary classics and historical epics to detective thrillers, every note pinned here captures a book that stayed with me &mdash; then, now, and next.
+          </p>
+        </div>
+
+        <!-- Pinned Summary Sticky Note -->
+        <aside class="mr-summary-note" aria-label="Reading summary">
+          <span class="mr-pin" aria-hidden="true"></span>
+          <div class="mr-summary-title">Shelf Tally</div>
+          <ul class="mr-tally-list">
+            <li><span>Total Books</span><strong>{{ total_count }}</strong></li>
+            <li><span>Finished</span><strong>{{ finished_count }}</strong></li>
+            <li><span>Paused</span><strong>{{ paused_count }}</strong></li>
+            <li><span>On My List</span><strong>{{ interested_count }}</strong></li>
+            <li><span>Written Notes</span><strong>{{ reviewed_count }}</strong></li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Filter Tabs & Instant Search -->
+      <div class="mr-controls">
+        <div class="mr-filter-tabs" role="tablist" aria-label="Filter books by status">
+          <button type="button" role="tab" aria-selected="true" class="mr-tab is-active" data-mr-filter="all">
+            All <span class="mr-tab-count">{{ total_count }}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="mr-tab mr-tab-finished" data-mr-filter="finished">
+            Finished <span class="mr-tab-count">{{ finished_count }}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="mr-tab mr-tab-paused" data-mr-filter="paused">
+            Paused <span class="mr-tab-count">{{ paused_count }}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="mr-tab mr-tab-interested" data-mr-filter="interested">
+            Interested <span class="mr-tab-count">{{ interested_count }}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="mr-tab mr-tab-reviewed" data-mr-filter="reviewed">
+            My Reviews <span class="mr-tab-count">{{ reviewed_count }}</span>
+          </button>
+        </div>
+
+        <label class="mr-search-wrap" aria-label="Search books">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="mr-search" placeholder="Search title, author..." autocomplete="off">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FULL-BLEED STICKY-NOTE PINBOARD CANVAS -->
+  <section class="mr-board-band mr-bleed">
+    <div class="mr-board-inner">
+      <div class="mr-board" id="mr-board">
+        {% for book in all_books %}
+          {% assign st = book.status | downcase | strip | default: 'uncategorized' %}
+          {% assign clean_body = book.content | strip_html | strip %}
+          {% assign has_review = false %}
+          {% if clean_body.size > 20 %}{% assign has_review = true %}{% endif %}
+          {% assign read_year = book.date | date: "%Y" %}
+
+          <article
+            class="mr-note mr-note-{{ st }}"
+            data-mr-status="{{ st }}"
+            data-mr-reviewed="{{ has_review }}"
+            data-mr-search="{{ book.title | downcase | escape }} {{ book.author | downcase | escape }} {{ book.categories | join: ' ' | downcase | escape }}"
+          >
+            <span class="mr-tape" aria-hidden="true"></span>
+
+            <div class="mr-note-head">
+              <span class="mr-status-pill mr-pill-{{ st }}">{{ st | upcase }}</span>
+              <span class="mr-year">{{ read_year }}</span>
+            </div>
+
+            <div class="mr-note-main">
+              {% if book.cover %}
+                <div class="mr-cover-wrap">
+                  <img
+                    src="{{ book.cover | relative_url }}"
+                    alt="{{ book.title | escape }} cover"
+                    loading="lazy"
+                  >
+                </div>
+              {% endif %}
+
+              <div class="mr-book-info">
+                <h2 class="mr-book-title">
+                  <a href="{{ book.url | relative_url }}">{{ book.title }}</a>
+                </h2>
+                {% if book.author %}
+                  <p class="mr-book-author">{{ book.author }}</p>
+                {% endif %}
+                {% if book.released %}
+                  <span class="mr-book-released">Published {{ book.released }}</span>
+                {% endif %}
+              </div>
+            </div>
+
+            {% if has_review %}
+              <p class="mr-note-excerpt">
+                &ldquo;{{ clean_body | truncate: 135 }}&rdquo;
+              </p>
+              <div class="mr-note-footer">
+                <button
+                  type="button"
+                  class="mr-peek-btn"
+                  data-mr-title="{{ book.title | escape }}"
+                  data-mr-author="{{ book.author | escape }}"
+                  data-mr-status="{{ st | upcase }}"
+                  data-mr-year="{{ read_year }}"
+                  data-mr-cover="{% if book.cover %}{{ book.cover | relative_url }}{% endif %}"
+                  data-mr-url="{{ book.url | relative_url }}"
+                >
+                  Quick read <i class="fa-regular fa-note-sticky"></i>
+                </button>
+                <a href="{{ book.url | relative_url }}" class="mr-full-link">Full page &rarr;</a>
+                <template class="mr-review-tpl">{{ book.content }}</template>
+              </div>
+            {% else %}
+              <div class="mr-note-footer mr-note-footer-quiet">
+                <span class="mr-no-note">
+                  {% if st == 'interested' %}Pinned to read next{% else %}On the shelf{% endif %}
+                </span>
+                <a href="{{ book.url | relative_url }}" class="mr-full-link">Details &rarr;</a>
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+
+      <p class="mr-empty" id="mr-empty" style="display: none;">
+        No sticky notes match that filter &mdash; try clearing your search.
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- PAPER NOTEBOOK QUICK-READ MODAL -->
+<div class="mr-modal" id="mr-modal" aria-hidden="true" role="dialog" aria-label="Book review note">
+  <div class="mr-modal-sheet">
+    <button type="button" class="mr-modal-close" id="mr-modal-close" aria-label="Close note">&times;</button>
+    <div class="mr-modal-header">
+      <img id="mr-modal-cover" src="" alt="" class="mr-modal-cover">
+      <div>
+        <span id="mr-modal-status" class="mr-status-pill"></span>
+        <h2 id="mr-modal-title" class="mr-modal-title"></h2>
+        <p id="mr-modal-author" class="mr-modal-author"></p>
+      </div>
+    </div>
+    <div id="mr-modal-body" class="mr-modal-body"></div>
+    <div class="mr-modal-foot">
+      <a id="mr-modal-url" href="#" class="mr-full-link">Open full review page &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const notes = Array.from(document.querySelectorAll(".mr-note"));
+    const tabs = document.querySelectorAll(".mr-tab");
+    const searchInput = document.getElementById("mr-search");
+    const emptyMsg = document.getElementById("mr-empty");
+    let currentFilter = "all";
+
+    function applyFilters() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      let shown = 0;
+
+      notes.forEach((note) => {
+        const st = note.getAttribute("data-mr-status");
+        const rev = note.getAttribute("data-mr-reviewed") === "true";
+        const hay = note.getAttribute("data-mr-search") || "";
+
+        const matchTab =
+          currentFilter === "all" ||
+          (currentFilter === "reviewed" ? rev : st === currentFilter);
+        const matchQuery = !q || hay.includes(q);
+        const visible = matchTab && matchQuery;
+
+        note.style.display = visible ? "" : "none";
+        if (visible) shown += 1;
+      });
+
+      emptyMsg.style.display = shown === 0 ? "block" : "none";
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        currentFilter = tab.getAttribute("data-mr-filter");
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+
+    // Paper Notebook Quick-Read Modal
+    const modal = document.getElementById("mr-modal");
+    const mTitle = document.getElementById("mr-modal-title");
+    const mAuthor = document.getElementById("mr-modal-author");
+    const mStatus = document.getElementById("mr-modal-status");
+    const mCover = document.getElementById("mr-modal-cover");
+    const mBody = document.getElementById("mr-modal-body");
+    const mUrl = document.getElementById("mr-modal-url");
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".mr-peek-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".mr-note");
+        const tpl = card.querySelector(".mr-review-tpl");
+        const st = btn.getAttribute("data-mr-status") || "";
+        mTitle.textContent = btn.getAttribute("data-mr-title") || "";
+        mAuthor.textContent = btn.getAttribute("data-mr-author") || "";
+        mStatus.textContent = st;
+        mStatus.className = `mr-status-pill mr-pill-${st.toLowerCase()}`;
+        const cover = btn.getAttribute("data-mr-cover");
+        if (cover) {
+          mCover.src = cover;
+          mCover.style.display = "block";
+        } else {
+          mCover.style.display = "none";
+        }
+        mBody.innerHTML = tpl ? tpl.innerHTML : "";
+        mUrl.href = btn.getAttribute("data-mr-url") || "#";
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    document.getElementById("mr-modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    });
+  });
+</script>
