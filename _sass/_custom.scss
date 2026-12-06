@@ -14,6 +14,27 @@ html[data-theme="dark"] {
   --global-divider-color: #ffffff;
 }
 
+/* Sanskrit-inspired "anirudh" navbar wordmark logo (all pages) */
+.nav-wordmark-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0;
+  color: var(--global-text-color) !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    opacity: 0.85;
+    transform: translateY(-0.5px);
+  }
+}
+
+.nav-wordmark-svg {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
 /* Clean aesthetic navbar dropdown (replaces harsh border & right-aligned default) */
 #navbar .dropdown-toggle:focus {
   outline: none;

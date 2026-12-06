@@ -2,28 +2,16 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
-        </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
-        <div class="navbar-brand social">{% social_links %}</div>
-      {% endif %}
+      <a class="navbar-brand nav-wordmark-link" href="{{ '/' | relative_url }}" aria-label="Anirudh Iyengar Home">
+        <svg class="nav-wordmark-svg" viewBox="0 0 156 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Sanskrit-inspired Shirorekha (top bar) with subtle angled terminals -->
+          <path d="M4 7.5 L138 7.5 L135 10 L7 10 Z" fill="currentColor" opacity="0.92"/>
+          <!-- Accent Bindu (dot) at the end of the shirorekha -->
+          <circle cx="146" cy="8.75" r="2.6" fill="var(--global-theme-color)"/>
+          <!-- Clean geometric-serif stylized "anirudh" anchored to the top bar -->
+          <text x="7" y="27.5" fill="currentColor" font-family="'Cormorant Garamond', 'Playfair Display', Georgia, serif" font-size="25" font-weight="600" letter-spacing="2.2">anirudh</text>
+        </svg>
+      </a>
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed navbar-toggler-main"
