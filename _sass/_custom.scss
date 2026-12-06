@@ -3,6 +3,8 @@
  ******************************************************************************/
 
 :root {
+  --global-theme-color: #00369f;
+  --global-hover-color: #00369f;
   --global-divider-color: #000000;
 }
 
@@ -15,6 +17,19 @@ html[data-theme="dark"] {
 /* Justified text helper */
 .justify-text {
   text-align: justify;
+}
+
+/* Social icons in About header (left-aligned, 2.5rem) */
+.social {
+  text-align: left;
+
+  .contact-icons {
+    font-size: 2.5rem;
+  }
+
+  .contact-note {
+    font-size: 0.8rem;
+  }
 }
 
 /* Multilingual Hello! Splash Loader */
@@ -40,8 +55,9 @@ html[data-theme="dark"] {
   text-align: center;
 }
 
-/* Skills grid on About page */
+/* Skills grid on About page (centered) */
 .skills-section {
+  text-align: center;
   margin-top: 2rem;
 }
 
@@ -78,9 +94,23 @@ html[data-theme="dark"] {
   object-fit: cover;
 }
 
-/* Bold self-author highlight in publications */
-.publications ol.bibliography li .author > em {
-  border-bottom: 1px solid;
-  font-style: normal;
-  font-weight: 600;
+/* Publications styling parity */
+.publications ol.bibliography li {
+  .title a {
+    color: var(--global-text-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  .author > em {
+    border-bottom: 1px solid;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .links a.btn {
+    text-transform: uppercase;
+  }
 }

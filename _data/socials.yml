@@ -2,9 +2,9 @@
 # the socials will be displayed in the order they are defined here
 # for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
 email: akaniyar@asu.edu # your email address
-github_username: anirudh6415 # your GitHub user name
-linkedin_username: anirudhiyengar-kn # your LinkedIn user name
 orcid_id: 0009-0001-2368-6303 # your ORCID ID
 scholar_userid: -1nXhbkAAAAJ # your Google Scholar ID
+github_username: anirudh6415 # your GitHub user name
+linkedin_username: anirudhiyengar-kn # your LinkedIn user name
 # cv_pdf: /assets/pdf/Anirudh_Resume_new_akaniyar.pdf # uncomment to show CV icon in socials
 # rss_icon: true # uncomment to show the RSS icon
