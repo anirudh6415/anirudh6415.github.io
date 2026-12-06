@@ -20,6 +20,20 @@ layout: default
 <!-- about.liquid -->
 <div class="post">
   <header class="post-header">
+    <h1 class="post-title">
+      {% if site.title == 'blank' %}
+        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+        {{ site.last_name }}
+      {% else %}
+        {{ site.title }}
+      {% endif %}
+    </h1>
+    <p class="desc">
+      <b>{{ page.subtitle }}</b>
+    </p>
+  </header>
+
+  <article>
     {% if page.profile %}
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
@@ -44,37 +58,18 @@ layout: default
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
+        {% if page.social %}
+          <div class="social profile-social">
+            <div class="contact-icons">{% social_links %}</div>
+            <div class="contact-note">
+              <p>{{ site.contact_note }}</p>
+            </div>
+          </div>
+        {% endif %}
       </div>
     {% endif %}
 
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">
-      <b>{{ page.subtitle }}</b>
-    </p>
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-        <div class="contact-note">
-          <p>{{ site.contact_note }}</p>
-          <br>
-          <br>
-          <br>
-        </div>
-      </div>
-    {% endif %}
-  </header>
-
-  <article>
     <div class="clearfix justify-text">
-      <p><br></p>
-      <h2>Hello and welcome!<br></h2>
       {{ content }}
     </div>
 
@@ -115,6 +110,7 @@ layout: default
     {% endif %}
   </article>
 
+  {% comment %}
   <div class="skills-section">
     <h2>Skills</h2>
     <div class="skill-box">
@@ -337,6 +333,7 @@ layout: default
       </a>
     </div>
   </div>
+  {% endcomment %}
 </div>
 
 <script>

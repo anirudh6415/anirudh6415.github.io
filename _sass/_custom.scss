@@ -19,16 +19,26 @@ html[data-theme="dark"] {
   text-align: justify;
 }
 
-/* Social icons in About header (left-aligned, 2.5rem) */
-.social {
-  text-align: left;
+/* Social icons directly below profile picture on About page */
+.profile .profile-social {
+  text-align: center;
+  margin-top: 0.75rem;
 
   .contact-icons {
-    font-size: 2.5rem;
+    font-size: 1.8rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
 
   .contact-note {
     font-size: 0.8rem;
+    margin-top: 0.35rem;
+
+    p {
+      margin-bottom: 0;
+    }
   }
 }
 
