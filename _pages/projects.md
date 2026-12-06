@@ -14,173 +14,262 @@ display_categories: [Personal, Academic]
 
 {% assign all_projects = site.projects | where_exp: "p", "p.title != nil and p.title != ''" | sort: "importance" %}
 {% assign total_projects = all_projects | size %}
-{% assign personal_projects = all_projects | where: "category", "Personal" %}
-{% assign academic_projects = all_projects | where: "category", "Academic" %}
-{% assign maryland = all_projects | where: "title", "Mapping Accident Trends and Patterns in Maryland" | first %}
-{% assign floral = all_projects | where: "title", "Superhero Floral Exhibit" | first %}
 
-<div class="bn-page">
-  <!-- 1. CLEAN EDITORIAL HEADER -->
-  <header class="bn-head">
-    <span class="bn-kicker">BENTO SHOWCASE &middot; {{ total_projects }} PROJECTS</span>
-    <h1 class="bn-title">Projects</h1>
-    <p class="bn-sub">
-      Interactive data visualizations, computer vision models, and applied machine learning systems.
+{% assign p_maryland = all_projects | where: "title", "Mapping Accident Trends and Patterns in Maryland" | first %}
+{% assign p_floral = all_projects | where: "title", "Superhero Floral Exhibit" | first %}
+{% assign p_hotel = all_projects | where: "title", "AI Hotel Reservation Prediction System" | first %}
+{% assign p_cold = all_projects | where: "title", "ColdThread - Personalized Email Automation Tool" | first %}
+{% assign p_dino = all_projects | where: "title", "Mask DINO + Guided Distillation for Semi-Supervised Instance Segmentation" | first %}
+
+{% assign flagships = "" | split: "," %}
+{% if p_maryland %}{% assign flagships = flagships | push: p_maryland %}{% endif %}
+{% if p_floral %}{% assign flagships = flagships | push: p_floral %}{% endif %}
+{% if p_hotel %}{% assign flagships = flagships | push: p_hotel %}{% endif %}
+{% if p_cold %}{% assign flagships = flagships | push: p_cold %}{% endif %}
+{% if p_dino %}{% assign flagships = flagships | push: p_dino %}{% endif %}
+
+{% assign dom_viz = "" | split: "," %}
+{% assign dom_ai = "" | split: "," %}
+{% assign dom_med = "" | split: "," %}
+
+{% for p in all_projects %}
+  {% assign t = p.title | downcase %}
+  {% if t contains "maryland" or t contains "floral" or t contains "statistical" %}
+    {% assign dom_viz = dom_viz | push: p %}
+  {% elsif t contains "hotel" or t contains "coldthread" or t contains "anime" or t contains "dino" or t contains "yolo" %}
+    {% assign dom_ai = dom_ai | push: p %}
+  {% else %}
+    {% assign dom_med = dom_med | push: p %}
+  {% endif %}
+{% endfor %}
+
+<div class="pl-page">
+  <!-- 1. CLEAN PRODUCT LAUNCH HEADER -->
+  <header class="pl-head">
+    <span class="pl-kicker">PRODUCT SHOWCASE &middot; {{ total_projects }} PROJECTS</span>
+    <h1 class="pl-title">Projects</h1>
+    <p class="pl-sub">
+      Flagship interactive dashboards, full-stack AI systems, and computer vision research.
     </p>
-
-    <div class="bn-toolbar">
-      <div class="bn-filters" role="tablist" aria-label="Filter projects">
-        <button type="button" role="tab" aria-selected="true" class="bn-filter is-active" data-bn-filter="all">
-          All ({{ total_projects }})
-        </button>
-        <button type="button" role="tab" aria-selected="false" class="bn-filter" data-bn-filter="Personal">
-          Personal ({{ personal_projects | size }})
-        </button>
-        <button type="button" role="tab" aria-selected="false" class="bn-filter" data-bn-filter="Academic">
-          Academic ({{ academic_projects | size }})
-        </button>
-      </div>
-
-      <label class="bn-search" aria-label="Search projects">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="bn-search" placeholder="Search projects..." autocomplete="off">
-      </label>
-    </div>
   </header>
 
-  <!-- 2. ASYMMETRIC BENTO SHOWCASE WALL -->
-  <section class="bn-wall" id="bn-wall">
-    <!-- Hero Featured Pair: Maryland Accidents (span 7) + Superhero Floral Exhibit (span 5) -->
-    {% if maryland %}
-      <a
-        href="{{ maryland.redirect }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="bn-tile bn-hero-wide"
-        data-bn-cat="{{ maryland.category }}"
-        data-bn-search="{{ maryland.title | downcase | escape }} {{ maryland.description | downcase | escape }} geospatial dashboard academic"
-      >
-        <img src="{{ maryland.img | relative_url }}" alt="{{ maryland.title | escape }}" loading="eager">
-        <div class="bn-scrim bn-scrim-strong"></div>
-        <div class="bn-top-row">
-          <span class="bn-pill bn-pill-gold">FEATURED &middot; LIVE DASHBOARD</span>
-          <span class="bn-pill">{{ maryland.category }}</span>
-        </div>
-        <div class="bn-content">
-          <h2 class="bn-tile-title bn-title-lg">{{ maryland.title }}</h2>
-          <p class="bn-tile-desc">{{ maryland.description }}</p>
-          <span class="bn-cta">Launch Dashboard <span>&#8599;</span></span>
-        </div>
-      </a>
-    {% endif %}
+  <!-- 2. FLAGSHIP CAROUSEL STAGE -->
+  <section class="pl-carousel-section" aria-label="Flagship projects carousel">
+    <div class="pl-stage-bar">
+      <span class="pl-stage-label">FLAGSHIP HIGHLIGHTS</span>
+      <div class="pl-stage-nav">
+        <span class="pl-counter" id="pl-counter">01 / 0{{ flagships | size }}</span>
+        <button type="button" class="pl-nav-btn" id="pl-prev" aria-label="Previous flagship project">&larr;</button>
+        <button type="button" class="pl-nav-btn" id="pl-next" aria-label="Next flagship project">&rarr;</button>
+      </div>
+    </div>
 
-    {% if floral %}
-      <a
-        href="{{ floral.redirect }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="bn-tile bn-hero-tall"
-        data-bn-cat="{{ floral.category }}"
-        data-bn-search="{{ floral.title | downcase | escape }} {{ floral.description | downcase | escape }} d3 visualization academic"
-      >
-        <img src="{{ floral.img | relative_url }}" alt="{{ floral.title | escape }}" loading="eager">
-        <div class="bn-scrim bn-scrim-strong"></div>
-        <div class="bn-top-row">
-          <span class="bn-pill bn-pill-gold">FEATURED &middot; D3.JS EXHIBIT</span>
-          <span class="bn-pill">{{ floral.category }}</span>
-        </div>
-        <div class="bn-content">
-          <h2 class="bn-tile-title bn-title-lg">{{ floral.title }}</h2>
-          <p class="bn-tile-desc">{{ floral.description }}</p>
-          <span class="bn-cta">Explore Exhibit <span>&#8599;</span></span>
-        </div>
-      </a>
-    {% endif %}
+    <div class="pl-viewport" id="pl-viewport">
+      {% for fp in flagships %}
+        {% assign fp_url = fp.redirect | default: fp.url | relative_url %}
+        {% if fp.redirect %}{% assign fp_url = fp.redirect %}{% endif %}
+        {% assign fp_gh = false %}
+        {% if fp_url contains 'github.com' %}{% assign fp_gh = true %}{% endif %}
 
-    <!-- Remaining 13 Projects: Animated GIFs get wide 6-col cinema tiles; others get 4-col visual tiles -->
-    {% for project in all_projects %}
-      {% if project.title == "Mapping Accident Trends and Patterns in Maryland" or project.title == "Superhero Floral Exhibit" %}
-        {% continue %}
-      {% endif %}
+        <article class="pl-slide{% if forloop.first %} is-active{% endif %}" data-pl-slide="{{ forloop.index0 }}">
+          <a
+            href="{{ fp_url }}"
+            {% if fp.redirect %}target="_blank" rel="noopener noreferrer"{% endif %}
+            class="pl-slide-media"
+          >
+            {% if fp.img %}
+              <img src="{{ fp.img | relative_url }}" alt="{{ fp.title | escape }}" loading="eager">
+            {% endif %}
+          </a>
 
-      {% assign target_url = project.redirect | default: project.url | relative_url %}
-      {% if project.redirect %}{% assign target_url = project.redirect %}{% endif %}
-      {% assign is_gif = false %}
-      {% if project.img contains '.gif' %}{% assign is_gif = true %}{% endif %}
-      {% assign is_github = false %}
-      {% if target_url contains 'github.com' %}{% assign is_github = true %}{% endif %}
+          <div class="pl-slide-copy">
+            <div class="pl-slide-meta">
+              <span class="pl-pill">{{ fp.category }}</span>
+              <span class="pl-slide-idx">FLAGSHIP 0{{ forloop.index }}</span>
+            </div>
+            <h2 class="pl-slide-title">{{ fp.title }}</h2>
+            {% if fp.description %}
+              <p class="pl-slide-desc">{{ fp.description }}</p>
+            {% endif %}
+            <a
+              href="{{ fp_url }}"
+              {% if fp.redirect %}target="_blank" rel="noopener noreferrer"{% endif %}
+              class="pl-slide-cta"
+            >
+              {% if fp_gh %}
+                <i class="fa-brands fa-github"></i> View on GitHub <span>&#8599;</span>
+              {% else %}
+                Launch Interactive Project <span>&#8599;</span>
+              {% endif %}
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
 
-      <a
-        href="{{ target_url }}"
-        {% if project.redirect %}target="_blank" rel="noopener noreferrer"{% endif %}
-        class="bn-tile {% if is_gif %}bn-wide{% else %}bn-std{% endif %}"
-        data-bn-cat="{{ project.category | default: 'Personal' }}"
-        data-bn-search="{{ project.title | downcase | escape }} {{ project.description | downcase | escape }} {{ project.category | downcase | escape }}"
-      >
-        {% if project.img %}
-          <img src="{{ project.img | relative_url }}" alt="{{ project.title | escape }}" loading="lazy">
-        {% endif %}
-        <div class="bn-scrim"></div>
-
-        <div class="bn-top-row">
-          <span class="bn-pill">{{ project.category }}</span>
-          {% if is_gif %}
-            <span class="bn-pill bn-pill-live"><span class="bn-dot"></span> DEMO GIF</span>
-          {% endif %}
-        </div>
-
-        <div class="bn-content">
-          <h2 class="bn-tile-title">{{ project.title }}</h2>
-          {% if project.description %}
-            <p class="bn-tile-desc">{{ project.description }}</p>
-          {% endif %}
-          <span class="bn-mini-link">
-            {% if is_github %}<i class="fa-brands fa-github"></i> GitHub &#8599;{% else %}Live Demo &#8599;{% endif %}
-          </span>
-        </div>
-      </a>
-    {% endfor %}
+    <!-- Interactive Slide Selector Strip -->
+    <div class="pl-dots" role="tablist" aria-label="Select flagship project">
+      {% for fp in flagships %}
+        <button
+          type="button"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          class="pl-dot-btn{% if forloop.first %} is-active{% endif %}"
+          data-pl-goto="{{ forloop.index0 }}"
+        >
+          <span class="pl-dot-num">0{{ forloop.index }}</span>
+          <span class="pl-dot-label">{{ fp.title | truncate: 28 }}</span>
+        </button>
+      {% endfor %}
+    </div>
   </section>
 
-  <p class="bn-empty" id="bn-empty" style="display: none;">
-    No projects match that search. Try another keyword or filter.
-  </p>
+  <!-- 3. EXPANDABLE DOMAIN DRAWERS (ALL 15 PROJECTS) -->
+  <section class="pl-drawers" aria-label="Projects by domain">
+    <div class="pl-drawers-head">
+      <span class="pl-kicker">ALL PROJECTS BY DOMAIN</span>
+      <h2 class="pl-drawers-title">Explore the Archive</h2>
+    </div>
+
+    <!-- Drawer 01: Interactive Data Visualization & Learning -->
+    <details class="pl-drawer" open>
+      <summary class="pl-drawer-summary">
+        <div class="pl-drawer-left">
+          <span class="pl-drawer-num">01</span>
+          <div>
+            <span class="pl-drawer-name">Interactive Data Visualization &amp; Statistical Learning</span>
+            <span class="pl-drawer-hint">Geospatial dashboards, D3.js exhibits, and statistical modeling</span>
+          </div>
+        </div>
+        <div class="pl-drawer-right">
+          <span class="pl-drawer-count">{{ dom_viz | size }} builds</span>
+          <span class="pl-chev" aria-hidden="true">+</span>
+        </div>
+      </summary>
+      <div class="pl-drawer-list">
+        {% for project in dom_viz %}
+          {% assign target_url = project.redirect | default: project.url | relative_url %}
+          {% if project.redirect %}{% assign target_url = project.redirect %}{% endif %}
+          {% assign is_gh = false %}
+          {% if target_url contains 'github.com' %}{% assign is_gh = true %}{% endif %}
+          <a href="{{ target_url }}" {% if project.redirect %}target="_blank" rel="noopener noreferrer"{% endif %} class="pl-row">
+            <div class="pl-row-thumb">
+              {% if project.img %}<img src="{{ project.img | relative_url }}" alt="{{ project.title | escape }}" loading="lazy">{% endif %}
+            </div>
+            <div class="pl-row-body">
+              <h3>{{ project.title }}</h3>
+              {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+            </div>
+            <span class="pl-row-link">{% if is_gh %}GitHub &#8599;{% else %}Live Demo &#8599;{% endif %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </details>
+
+    <!-- Drawer 02: AI Systems, MLOps & Applications -->
+    <details class="pl-drawer" open>
+      <summary class="pl-drawer-summary">
+        <div class="pl-drawer-left">
+          <span class="pl-drawer-num">02</span>
+          <div>
+            <span class="pl-drawer-name">AI Systems, MLOps &amp; Applied ML</span>
+            <span class="pl-drawer-hint">End-to-end pipelines, recommenders, automation tools, and object detection</span>
+          </div>
+        </div>
+        <div class="pl-drawer-right">
+          <span class="pl-drawer-count">{{ dom_ai | size }} builds</span>
+          <span class="pl-chev" aria-hidden="true">+</span>
+        </div>
+      </summary>
+      <div class="pl-drawer-list">
+        {% for project in dom_ai %}
+          {% assign target_url = project.redirect | default: project.url | relative_url %}
+          {% if project.redirect %}{% assign target_url = project.redirect %}{% endif %}
+          {% assign is_gh = false %}
+          {% if target_url contains 'github.com' %}{% assign is_gh = true %}{% endif %}
+          <a href="{{ target_url }}" {% if project.redirect %}target="_blank" rel="noopener noreferrer"{% endif %} class="pl-row">
+            <div class="pl-row-thumb">
+              {% if project.img %}<img src="{{ project.img | relative_url }}" alt="{{ project.title | escape }}" loading="lazy">{% endif %}
+            </div>
+            <div class="pl-row-body">
+              <h3>{{ project.title }}</h3>
+              {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+            </div>
+            <span class="pl-row-link">{% if is_gh %}GitHub &#8599;{% else %}Live Demo &#8599;{% endif %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </details>
+
+    <!-- Drawer 03: Medical Imaging & Computer Vision Research -->
+    <details class="pl-drawer">
+      <summary class="pl-drawer-summary">
+        <div class="pl-drawer-left">
+          <span class="pl-drawer-num">03</span>
+          <div>
+            <span class="pl-drawer-name">Medical Imaging &amp; Computer Vision Research</span>
+            <span class="pl-drawer-hint">CT/X-ray segmentation, Swin Transformers, depth estimation, and clustering</span>
+          </div>
+        </div>
+        <div class="pl-drawer-right">
+          <span class="pl-drawer-count">{{ dom_med | size }} builds</span>
+          <span class="pl-chev" aria-hidden="true">+</span>
+        </div>
+      </summary>
+      <div class="pl-drawer-list">
+        {% for project in dom_med %}
+          {% assign target_url = project.redirect | default: project.url | relative_url %}
+          {% if project.redirect %}{% assign target_url = project.redirect %}{% endif %}
+          {% assign is_gh = false %}
+          {% if target_url contains 'github.com' %}{% assign is_gh = true %}{% endif %}
+          <a href="{{ target_url }}" {% if project.redirect %}target="_blank" rel="noopener noreferrer"{% endif %} class="pl-row">
+            <div class="pl-row-thumb">
+              {% if project.img %}<img src="{{ project.img | relative_url }}" alt="{{ project.title | escape }}" loading="lazy">{% endif %}
+            </div>
+            <div class="pl-row-body">
+              <h3>{{ project.title }}</h3>
+              {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+            </div>
+            <span class="pl-row-link">{% if is_gh %}GitHub &#8599;{% else %}Live Demo &#8599;{% endif %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </details>
+  </section>
 </div>
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const tiles = Array.from(document.querySelectorAll(".bn-tile"));
-    const filters = document.querySelectorAll("[data-bn-filter]");
-    const search = document.getElementById("bn-search");
-    const empty = document.getElementById("bn-empty");
-    let current = "all";
+    const slides = Array.from(document.querySelectorAll(".pl-slide"));
+    const dots = Array.from(document.querySelectorAll(".pl-dot-btn"));
+    const counter = document.getElementById("pl-counter");
+    let current = 0;
 
-    function update() {
-      const q = (search.value || "").trim().toLowerCase();
-      let shown = 0;
-      tiles.forEach((tile) => {
-        const cat = tile.getAttribute("data-bn-cat");
-        const hay = tile.getAttribute("data-bn-search") || "";
-        const ok = (current === "all" || cat === current) && (!q || hay.includes(q));
-        tile.style.display = ok ? "" : "none";
-        if (ok) shown += 1;
+    function goTo(idx) {
+      if (!slides.length) return;
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === current));
+      dots.forEach((d, i) => {
+        const on = i === current;
+        d.classList.toggle("is-active", on);
+        d.setAttribute("aria-selected", on ? "true" : "false");
       });
-      empty.style.display = shown === 0 ? "block" : "none";
+      if (counter) {
+        counter.textContent = `0${current + 1} / 0${slides.length}`;
+      }
     }
 
-    filters.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        current = btn.getAttribute("data-bn-filter");
-        filters.forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle("is-active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        update();
-      });
+    document.getElementById("pl-prev").addEventListener("click", () => goTo(current - 1));
+    document.getElementById("pl-next").addEventListener("click", () => goTo(current + 1));
+    dots.forEach((d) => {
+      d.addEventListener("click", () => goTo(Number(d.getAttribute("data-pl-goto"))));
     });
 
-    search.addEventListener("input", update);
+    document.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "ArrowLeft") goTo(current - 1);
+      if (e.key === "ArrowRight") goTo(current + 1);
+    });
   });
 </script>
 
