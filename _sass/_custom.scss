@@ -14,31 +14,43 @@ html[data-theme="dark"] {
   --global-divider-color: #ffffff;
 }
 
-/* Custom Kannada brush-calligraphy logo ("ಅನಿಸು") in navbar (all pages) */
+/* Kannada calligraphic signature logo ("ಅನಿಸು") in navbar (all pages) */
 .nav-wordmark-link {
   display: inline-flex;
   align-items: center;
-  padding: 0;
+  padding: 0.1rem 0;
+  color: var(--global-text-color) !important;
   text-decoration: none !important;
   transition: opacity 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    opacity: 0.85;
+    opacity: 0.88;
     transform: translateY(-1px);
   }
 }
 
-.nav-anisu-logo {
-  height: 44px;
-  width: auto;
-  display: block;
-  mix-blend-mode: multiply;
-  filter: contrast(1.15);
+.nav-kannada-sig {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  transform: rotate(-2.5deg);
 }
 
-html[data-theme="dark"] .nav-anisu-logo {
-  filter: invert(1) contrast(1.15);
-  mix-blend-mode: screen;
+.nav-kannada-text {
+  font-family: "Akaya Kanadaka", cursive, serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--global-text-color);
+  line-height: 0.95;
+}
+
+.nav-sig-flourish {
+  width: 84px;
+  height: 11px;
+  margin-top: -2px;
+  display: block;
 }
 
 /* Clean aesthetic navbar dropdown (replaces harsh border & right-aligned default) */

@@ -1,9 +1,19 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&display=swap" rel="stylesheet">
+
 <header>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       <a class="navbar-brand nav-wordmark-link" href="{{ '/' | relative_url }}" aria-label="Anirudh Iyengar Home" title="ಅನಿಸು · Anirudh Iyengar">
-        <img src="{{ 'assets/img/anisu_logo.jpg' | relative_url }}" alt="ಅನಿಸು" class="nav-anisu-logo">
+        <span class="nav-kannada-sig">
+          <span class="nav-kannada-text">ಅನಿಸು</span>
+          <svg class="nav-sig-flourish" viewBox="0 0 120 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 9.5 C 34 12.5, 76 11, 114 3.5" stroke="var(--global-theme-color)" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M22 12.5 C 52 13.5, 84 11.5, 106 7.5" stroke="var(--global-theme-color)" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </span>
       </a>
       <!-- Navbar Toggle -->
       <button
