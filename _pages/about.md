@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: AI Capacity Engineer at eBay | Multimodal Reasoning, LLMs & Systems
 
@@ -25,7 +25,7 @@ latest_posts:
 
 I’m **Anirudh Iyengar Kaniyar Narayana Iyengar**, currently working as an **AI Capacity Engineer at eBay**, where I design and optimize large-scale model infrastructure for performance, reliability, and cost efficiency.
 
-I earned my **Master’s in Robotics and Autonomous Systems (Artificial Intelligence)** from **Arizona State University**, where I conducted research at [CORAL Lab, ASU](https://coral-lab-asu.github.io). My research focuses on **evidence-grounded multimodal reasoning**, **visual attribution over charts and diagrams**, and **structured tabular reasoning** with large language and vision-language models, with work published at **ACL 2026** (*DIAGRAMS*), **IJCNLP-AACL 2025** (*InterChart*), **EMNLP 2025 Findings** (*TABARD*), and on **arXiv** (*DRAGON*).
+I earned my **Master’s in Robotics and Autonomous Systems (Artificial Intelligence)** from **Arizona State University**, where I conducted research at [CORAL Lab, ASU](https://coral-lab-asu.github.io). My research focuses on **evidence-grounded multimodal reasoning**, **visual attribution over charts and diagrams**, and **structured tabular reasoning** with large language and vision-language models, with work published at **ACL 2026** (*DIAGRAMS*), **NeurIPS 2026** (*DRAGON*), **IJCNLP-AACL 2025** (*InterChart*), and **EMNLP 2025 Findings** (*TABARD*).
 
 Broadly, I enjoy working at the intersection of **machine learning systems**, **LLMs**, **computer vision**, and **evaluation benchmarks**, turning open research questions into clean, reproducible engineering.
 

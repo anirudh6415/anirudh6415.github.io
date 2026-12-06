@@ -12,9 +12,9 @@
   url: "https://2026.aclweb.org/"
   color: "#2a7b6f"
 
-"arXiv 2026":
-  url: "https://arxiv.org/"
-  color: "#b31b1b"
+"NeurIPS 2026":
+  url: "https://neurips.cc/"
+  color: "#6b3fa0"
 
 "EMNLP 2025":
   url: "https://2025.emnlp.org/"

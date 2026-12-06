@@ -1,6 +1,6 @@
 ---
 layout: default
-title: projects
+title: Projects
 permalink: /projects/
 description: Selected work in machine learning, computer vision, and interactive visualization.
 nav: false
