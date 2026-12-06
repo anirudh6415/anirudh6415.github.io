@@ -1,79 +1,79 @@
 ---
 ---
 @inproceedings{diagrams2026,
-  title        = {DIAGRAMS: A Review Framework for Reasoning-Level Attribution in Diagram QA},
-  author       = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Kumar, Tampu Ravi and Suri, Manan and Bommireddy, Raviteja and Manocha, Dinesh and Mathur, Puneet and Gupta, Vivek},
-  booktitle    = {Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)},
-  year         = {2026},
-  url          = {https://arxiv.org/abs/2605.00905},
+ title = {DIAGRAMS: A Review Framework for Reasoning-Level Attribution in Diagram QA},
+ author = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Kumar, Tampu Ravi and Suri, Manan and Bommireddy, Raviteja and Manocha, Dinesh and Mathur, Puneet and Gupta, Vivek},
+ booktitle = {Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)},
+ year = {2026},
+ url = {https://arxiv.org/abs/2605.00905},
 
-  abbr         = {ACL 2026},
-  selected     = {true},
-  bibtex_show  = {true},
+ abbr = {ACL 2026},
+ selected = {true},
+ bibtex_show = {true},
 
-  arxiv        = {2605.00905},
-  pdf          = {https://arxiv.org/pdf/2605.00905},
+ arxiv = {2605.00905},
+ pdf = {https://arxiv.org/pdf/2605.00905},
 
-  abstract     = {Diagram question answering (Diagram QA) requires reasoning-level attribution that links each question-answer pair to all visual regions needed to derive the answer, rather than only the region containing the final response. Creating such structured evidence across diagrams, charts, maps, circuits, and infographics is time-consuming, and existing annotation tools tightly couple their interfaces to dataset-specific formats. We present DIAGRAMS, a lightweight, schema-driven review framework that decouples interface logic from dataset-specific JSON structures through an internal meta-schema and dataset adapters. Given an image and QA pair with optional candidate regions, the system performs QA-conditioned evidence selection and proposes the regions required for reasoning. When QA pairs or candidate regions are missing, it generates them and supports human verification and refinement. Across six Diagram QA datasets, model-suggested evidence achieves 85.39% precision and 75.30% recall against reviewer-final selections (micro-averaged). Human reviewers accept, edit, or reject each proposed region before export, which structurally limits over-reliance on AI proposals. We release a public demo and installable package to support dataset auditing, grounded supervision creation, and grounded evaluation.}
+ abstract = {Diagram question answering (Diagram QA) requires reasoning-level attribution that links each question-answer pair to all visual regions needed to derive the answer, rather than only the region containing the final response. Creating such structured evidence across diagrams, charts, maps, circuits, and infographics is time-consuming, and existing annotation tools tightly couple their interfaces to dataset-specific formats. We present DIAGRAMS, a lightweight, schema-driven review framework that decouples interface logic from dataset-specific JSON structures through an internal meta-schema and dataset adapters. Given an image and QA pair with optional candidate regions, the system performs QA-conditioned evidence selection and proposes the regions required for reasoning. When QA pairs or candidate regions are missing, it generates them and supports human verification and refinement. Across six Diagram QA datasets, model-suggested evidence achieves 85.39% precision and 75.30% recall against reviewer-final selections (micro-averaged). Human reviewers accept, edit, or reject each proposed region before export, which structurally limits over-reliance on AI proposals. We release a public demo and installable package to support dataset auditing, grounded supervision creation, and grounded evaluation.}
 }
 
 @article{dragon2026,
-  title        = {DRAGON: A Benchmark for Evidence-Grounded Visual Reasoning over Diagrams},
-  author       = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Kumar, Tampu Ravi and Najpande, Gaurav and Suri, Manan and Manocha, Dinesh and Mathur, Puneet and Gupta, Vivek},
-  journal      = {arXiv preprint arXiv:2604.25231},
-  year         = {2026},
-  url          = {https://arxiv.org/abs/2604.25231},
+ title = {DRAGON: A Benchmark for Evidence-Grounded Visual Reasoning over Diagrams},
+ author = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Kumar, Tampu Ravi and Najpande, Gaurav and Suri, Manan and Manocha, Dinesh and Mathur, Puneet and Gupta, Vivek},
+ journal = {arXiv preprint arXiv:2604.25231},
+ year = {2026},
+ url = {https://arxiv.org/abs/2604.25231},
 
-  abbr         = {arXiv 2026},
-  selected     = {true},
-  bibtex_show  = {true},
+ abbr = {arXiv 2026},
+ selected = {true},
+ bibtex_show = {true},
 
-  arxiv        = {2604.25231},
-  pdf          = {https://arxiv.org/pdf/2604.25231},
+ arxiv = {2604.25231},
+ pdf = {https://arxiv.org/pdf/2604.25231},
 
-  abstract     = {Diagram question answering (DQA) requires models to interpret structured visual representations such as charts, maps, infographics, circuit schematics, and scientific diagrams. Recent vision-language models (VLMs) often achieve high answer accuracy on these tasks, yet correct answers do not guarantee that models ground their reasoning in the diagram regions that support the prediction. We introduce DRAGON, a benchmark for evaluating evidence-grounded visual reasoning in diagrams. Given a diagram, a question, and the correct answer, a model must predict bounding boxes that correspond to the visual elements required to justify the answer. The DRAGON dataset contains 11,664 annotated question instances from six diagram QA datasets: ChartQA, Circuit-VQA, InfographicsVQA, MapIQ, MapWise, and AI2D, with a 2,445-instance test set carrying human-verified evidence annotations and a standardized evaluation framework. Our evaluation on recent VLMs reveals that even Claude Opus 4.6 achieves a Grounding IoU of only 23.8% on AI2D, showing that faithful visual grounding remains an open challenge.}
+ abstract = {Diagram question answering (DQA) requires models to interpret structured visual representations such as charts, maps, infographics, circuit schematics, and scientific diagrams. Recent vision-language models (VLMs) often achieve high answer accuracy on these tasks, yet correct answers do not guarantee that models ground their reasoning in the diagram regions that support the prediction. We introduce DRAGON, a benchmark for evaluating evidence-grounded visual reasoning in diagrams. Given a diagram, a question, and the correct answer, a model must predict bounding boxes that correspond to the visual elements required to justify the answer. The DRAGON dataset contains 11,664 annotated question instances from six diagram QA datasets: ChartQA, Circuit-VQA, InfographicsVQA, MapIQ, MapWise, and AI2D, with a 2,445-instance test set carrying human-verified evidence annotations and a standardized evaluation framework. Our evaluation on recent VLMs reveals that even Claude Opus 4.6 achieves a Grounding IoU of only 23.8% on AI2D, showing that faithful visual grounding remains an open challenge.}
 }
 
 @inproceedings{interchart2025,
-  title        = {InterChart : Benchmarking Visual Reasoning Across Decomposed and Distributed Chart Information},
-  author       = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Mukhopadhyay, Srija and Qidwai, Adnan and Singh, Shubhankar and Roth, Dan and Gupta, Vivek},
-  booktitle    = {IJCNLP-AACL Main},
-  year         = {2025},
-  url          = {https://arxiv.org/abs/2508.07630},
+ title = {InterChart : Benchmarking Visual Reasoning Across Decomposed and Distributed Chart Information},
+ author = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Mukhopadhyay, Srija and Qidwai, Adnan and Singh, Shubhankar and Roth, Dan and Gupta, Vivek},
+ booktitle = {IJCNLP-AACL Main},
+ year = {2025},
+ url = {https://arxiv.org/abs/2508.07630},
 
-  abbr         = {IJCNLP-AACL 2025},
-  selected     = {true},
-  bibtex_show  = {true},
+ abbr = {IJCNLP-AACL 2025},
+ selected = {true},
+ bibtex_show = {true},
 
-  pdf          = {https://arxiv.org/abs/2508.07630},
-  code         = {https://github.com/coral-lab-asu/interchart/interchart_code},
-  data         = {https://huggingface.co/datasets/interchart/Interchart},
-  website      = {https://coral-lab-asu.github.io/interchart/},
+ pdf = {https://arxiv.org/abs/2508.07630},
+ code = {https://github.com/coral-lab-asu/interchart/interchart_code},
+ data = {https://huggingface.co/datasets/interchart/Interchart},
+ website = {https://coral-lab-asu.github.io/interchart/},
 
-  preview      = {Chart_new.png},
+ preview = {Chart_new.png},
 
-  abstract     = {InterChart is a diagnostic benchmark for assessing how well vision-language models reason across multiple related charts a core skill for scientific reports, finance, and public dashboards. Unlike prior single-chart benchmarks, InterChart covers diverse question types from entity inference and trend correlation to numerical estimation and abstract multi-step reasoning grounded in 2–3 thematically or structurally related charts. We organize the benchmark into three tiers of increasing difficulty: (1) factual reasoning over individual charts, (2) integrative analysis across synthetically aligned chart sets, and (3) semantic inference over visually complex, real-world chart pairs. Evaluations on state-of-the-art open- and closed-source VLMs reveal consistent accuracy drops as visual complexity rises, while chart decomposition improves performance highlighting current limitations in cross-chart integration. Overall, InterChart provides a rigorous framework for advancing multimodal reasoning in complex, multi-visual settings. Dataset scope (high level): 5,214 validated QA pairs spanning three subsets DECAF, SPECTRA, and STORM across 1,012 multi-chart contexts and 2,706 unique chart images.}
+ abstract = {InterChart is a diagnostic benchmark for assessing how well vision-language models reason across multiple related charts a core skill for scientific reports, finance, and public dashboards. Unlike prior single-chart benchmarks, InterChart covers diverse question types from entity inference and trend correlation to numerical estimation and abstract multi-step reasoning grounded in 2–3 thematically or structurally related charts. We organize the benchmark into three tiers of increasing difficulty: (1) factual reasoning over individual charts, (2) integrative analysis across synthetically aligned chart sets, and (3) semantic inference over visually complex, real-world chart pairs. Evaluations on state-of-the-art open- and closed-source VLMs reveal consistent accuracy drops as visual complexity rises, while chart decomposition improves performance highlighting current limitations in cross-chart integration. Overall, InterChart provides a rigorous framework for advancing multimodal reasoning in complex, multi-visual settings. Dataset scope (high level): 5,214 validated QA pairs spanning three subsets DECAF, SPECTRA, and STORM across 1,012 multi-chart contexts and 2,706 unique chart images.}
 }
 
 @inproceedings{tabard2025,
-  title        = {TABARD: A Novel Benchmark for Tabular Anomaly Analysis, Reasoning and Detection},
-  author       = {Choudhury, Manan Roy and Kaniyar Narayana Iyengar, Anirudh Iyengar and Siingh, Shikhhar and Sugeeth, Raghavendra and Gupta, Vivek},
-  booktitle    = {Findings of the Association for Computational Linguistics: EMNLP},
-  pages        = {21783--21817},
-  year         = {2025},
-  url          = {https://openreview.net/forum?id=8Y1G4XD3vR},
+ title = {TABARD: A Novel Benchmark for Tabular Anomaly Analysis, Reasoning and Detection},
+ author = {Choudhury, Manan Roy and Kaniyar Narayana Iyengar, Anirudh Iyengar and Siingh, Shikhhar and Sugeeth, Raghavendra and Gupta, Vivek},
+ booktitle = {Findings of the Association for Computational Linguistics: EMNLP},
+ pages = {21783--21817},
+ year = {2025},
+ url = {https://openreview.net/forum?id=8Y1G4XD3vR},
 
-  abbr         = {EMNLP 2025},
-  selected     = {true},
-  bibtex_show  = {true},
+ abbr = {EMNLP 2025},
+ selected = {true},
+ bibtex_show = {true},
 
-  pdf          = {https://coral-lab-asu.github.io/paper/Instructions_for_EMNLP_2023_Proceedings.pdf},
-  code         = {https://github.com/TABARD-emnlp-2025/TABARD-code},
-  data         = {https://github.com/TABARD-emnlp-2025/TABARD-dataset},
-  website      = {https://tabard-emnlp-2025.github.io/},
+ pdf = {https://coral-lab-asu.github.io/paper/Instructions_for_EMNLP_2023_Proceedings.pdf},
+ code = {https://github.com/TABARD-emnlp-2025/TABARD-code},
+ data = {https://github.com/TABARD-emnlp-2025/TABARD-dataset},
+ website = {https://tabard-emnlp-2025.github.io/},
 
-  preview      = {TABARD_Architecture.png},
+ preview = {TABARD_Architecture.png},
 
-  abstract     = {We study the capabilities of large language models (LLMs) in detecting fine-grained anomalies in tabular data. Specifically, we examine: (1) how well LLMs can identify diverse anomaly types—including factual, logical, temporal, and value-based errors; (2) the impact of prompt design and prompting strategies; and (3) the effect of table structure and anomaly type on detection accuracy. To this end, we introduce TABARD, a new benchmark constructed by perturbing tables from WikiTQ, FeTaQA, Spider, and BEAVER. The dataset spans multiple domains and eight anomaly categories, including paired clean and corrupted tables. We evaluate LLMs using direct, indirect, and Chain-of-Thought (CoT) prompting. Our results reveal notable limitations in standard prompting, especially for complex reasoning tasks and longer tables. To overcome these issues, we propose a unified framework combining multi-step prompting, self-verification, and constraint-based rule execution.}
+ abstract = {We study the capabilities of large language models (LLMs) in detecting fine-grained anomalies in tabular data. Specifically, we examine: (1) how well LLMs can identify diverse anomaly types, including factual, logical, temporal, and value-based errors; (2) the impact of prompt design and prompting strategies; and (3) the effect of table structure and anomaly type on detection accuracy. To this end, we introduce TABARD, a new benchmark constructed by perturbing tables from WikiTQ, FeTaQA, Spider, and BEAVER. The dataset spans multiple domains and eight anomaly categories, including paired clean and corrupted tables. We evaluate LLMs using direct, indirect, and Chain-of-Thought (CoT) prompting. Our results reveal notable limitations in standard prompting, especially for complex reasoning tasks and longer tables. To overcome these issues, we propose a unified framework combining multi-step prompting, self-verification, and constraint-based rule execution.}
 }
 

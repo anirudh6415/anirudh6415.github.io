@@ -7,7 +7,7 @@
 #        - file: your_photo.jpg
 #          category: travels   # choices: travels | moments | craft (or add new ones to `categories:`)
 #          caption: "Optional short caption shown on hover and in lightbox"
-#          featured: true      # optional — shows in the "Featured" filter & hero bento
+#          featured: true      # optional: shows in the "Featured" filter & hero bento
 # =============================================================================
 
 categories:
@@ -29,7 +29,7 @@ hero_photos:
   - file: IMG-20240127-WA0018.jpg
     alt: Captured scene
 
-# Complete photo gallery — add new photos to the top or bottom anytime
+# Complete photo gallery (add new photos to the top or bottom anytime)
 gallery:
   - file: IMG-20240127-WA0002.jpg
     category: travels

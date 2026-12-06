@@ -52,7 +52,7 @@ nav_order: 6
       </div>
       <figcaption>
         <span class="qm-fig-num">FIG. 01</span>
-        <span>Light &amp; perspective &mdash; cities in passing</span>
+        <span>Light &amp; perspective, cities in passing</span>
       </figcaption>
     </figure>
 
@@ -62,7 +62,7 @@ nav_order: 6
       </div>
       <figcaption>
         <span class="qm-fig-num">FIG. 02</span>
-        <span>Golden hour &mdash; stillness before dusk</span>
+        <span>Golden hour, stillness before dusk</span>
       </figcaption>
     </figure>
   </section>
@@ -137,10 +137,10 @@ nav_order: 6
         </div>
         <div class="qm-essay-body">
           <p class="qm-dropcap">
-            The challenges posed by the COVID pandemic became an unexpected opportunity to tap into my entrepreneurial spirit. Stepping into the shoes of my family&rsquo;s business, which has thrived for five decades, was no small feat &mdash; especially while navigating the expectations of my father&rsquo;s loyal customers.
+            The challenges posed by the COVID pandemic became an unexpected opportunity to tap into my entrepreneurial spirit. Stepping into the shoes of my family&rsquo;s business, which has thrived for five decades, was no small feat, especially while navigating the expectations of my father&rsquo;s loyal customers.
           </p>
           <p>
-            I realized that success seldom comes easily, yet it is possible to move past obstacles and learn from them with the right attitude. Leveraging data analysis, I examined two years of sales records to identify our most popular products. Centered on freshness and quality, I coined the slogan <em>&ldquo;Make Fresh, Sell Fresh&rdquo;</em> and introduced new packaging techniques &mdash; earning stronger feedback from both customers and our team.
+            I realized that success seldom comes easily, yet it is possible to move past obstacles and learn from them with the right attitude. Leveraging data analysis, I examined two years of sales records to identify our most popular products. Centered on freshness and quality, I coined the slogan <em>&ldquo;Make Fresh, Sell Fresh&rdquo;</em> and introduced new packaging techniques, earning stronger feedback from both customers and our team.
           </p>
         </div>
       </div>
@@ -233,14 +233,14 @@ nav_order: 6
         <span class="qm-kicker">III. OFF THE CLOCK</span>
         <h2 class="qm-section-heading">Quiet Rituals</h2>
         <p class="qm-colophon-lead">
-          The slower crafts that keep curiosity sharp &mdash; away from benchmarks, metrics, and screens.
+          The slower crafts that keep curiosity sharp, away from benchmarks, metrics, and screens.
         </p>
       </div>
 
       <div class="qm-ritual-cols">
         <div class="qm-ritual-col">
           <h3>Painting</h3>
-          <p>Stepping away from screens to work slowly with color, light, and texture &mdash; a quiet exercise in patience.</p>
+          <p>Stepping away from screens to work slowly with color, light, and texture, a quiet exercise in patience.</p>
         </div>
         <div class="qm-ritual-col">
           <h3>Cooking &amp; Baking</h3>
