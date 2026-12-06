@@ -88,7 +88,11 @@ html[data-theme="dark"] .qm-page {
   font-family: var(--qm-mono);
   font-size: 0.68rem;
   letter-spacing: 0.18em;
-  color: rgba(246, 242, 234, 0.76);
+  color: rgba(246, 242, 234, 0.85);
+
+  span {
+    color: rgba(246, 242, 234, 0.85);
+  }
 }
 
 .qm-title-block {
@@ -449,7 +453,11 @@ html[data-theme="dark"] .qm-page {
   .qm-essay-body p,
   .qm-colophon-lead,
   .qm-ritual-col p {
-    color: rgba(244, 240, 232, 0.84);
+    color: rgba(244, 240, 232, 0.86);
+  }
+
+  em {
+    color: var(--qm-gold);
   }
 
   .qm-dropcap::first-letter {
