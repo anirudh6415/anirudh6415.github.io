@@ -96,11 +96,15 @@ html[data-theme="dark"] {
 
 /* Publications styling parity */
 .publications ol.bibliography li {
-  .title a {
-    color: var(--global-text-color);
+  .title {
+    font-weight: bolder;
 
-    &:hover {
-      color: var(--global-theme-color);
+    a {
+      color: var(--global-text-color);
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
     }
   }
 
