@@ -3,7 +3,7 @@ layout: page
 permalink: /repositories/
 title: repositories
 description: My github Repo
-nav: true
+nav: false
 nav_order: 4
 ---
 
