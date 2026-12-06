@@ -13,6 +13,8 @@ nav_order: 6
 
 {% assign q = site.data.quest %}
 {% assign total_photos = q.gallery | size %}
+{% assign travel_photos = q.gallery | where: "category", "travels" %}
+{% assign moment_photos = q.gallery | where: "category", "moments" %}
 
 <div class="qm-page">
   <!-- 1. EDITORIAL MONOGRAPH MASTHEAD -->
@@ -84,6 +86,35 @@ nav_order: 6
 
     <hr class="qm-hairline">
 
+    <!-- ROLLING GALLERY RIBBON I · TRAVELS (glides left, hover to pause) -->
+    <div class="qm-reel-wrap" aria-label="Rolling travel photographs">
+      <div class="qm-reel">
+        <div class="qm-reel-track qm-reel-left">
+          {% for item in travel_photos %}
+            {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+            <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}">
+              <div class="qm-reel-img">
+                <img src="{{ img_url }}" alt="{{ item.caption | default: 'Travel moment' }}" loading="lazy">
+              </div>
+              <figcaption>{{ item.caption }}</figcaption>
+            </figure>
+          {% endfor %}
+          {% for item in travel_photos %}
+            {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+            <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}" aria-hidden="true">
+              <div class="qm-reel-img">
+                <img src="{{ img_url }}" alt="" loading="lazy">
+              </div>
+              <figcaption>{{ item.caption }}</figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="qm-reel-caption">REEL I &middot; TRAVELS &middot; HOVER TO PAUSE &middot; CLICK ANY FRAME TO VIEW</div>
+    </div>
+
+    <hr class="qm-hairline">
+
     <div class="qm-essay-row">
       <div class="qm-essay-aside">
         <span class="qm-numeral">II.</span>
@@ -115,17 +146,10 @@ nav_order: 6
 
       <div class="qm-toolbar">
         <div class="qm-filters" role="tablist" aria-label="Filter photographs">
-          {% for cat in q.categories %}
-            <button
-              type="button"
-              role="tab"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-              class="qm-filter{% if forloop.first %} is-active{% endif %}"
-              data-qm-filter="{{ cat.id }}"
-            >
-              {{ cat.label }}
-            </button>
-          {% endfor %}
+          <button type="button" role="tab" aria-selected="true" class="qm-filter is-active" data-qm-filter="featured">Highlights</button>
+          <button type="button" role="tab" aria-selected="false" class="qm-filter" data-qm-filter="all">All ({{ total_photos }})</button>
+          <button type="button" role="tab" aria-selected="false" class="qm-filter" data-qm-filter="travels">Travels</button>
+          <button type="button" role="tab" aria-selected="false" class="qm-filter" data-qm-filter="moments">Moments</button>
         </div>
 
         <div class="qm-layout-switch" role="group" aria-label="Gallery layout">
@@ -146,6 +170,7 @@ nav_order: 6
           data-qm-src="{{ img_url }}"
           data-qm-caption="{{ item.caption | default: '' | escape }}"
           data-qm-plate="PLATE {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}"
+          {% unless item.featured %}style="display: none"{% endunless %}
           tabindex="0"
           role="button"
           aria-label="View Plate {{ forloop.index }}: {{ item.caption | default: 'Photograph' }}"
@@ -159,6 +184,33 @@ nav_order: 6
           </figcaption>
         </figure>
       {% endfor %}
+    </div>
+
+    <!-- ROLLING GALLERY RIBBON II · MOMENTS (glides right, hover to pause) -->
+    <div class="qm-reel-wrap qm-reel-spaced" aria-label="Rolling moments photographs">
+      <div class="qm-reel">
+        <div class="qm-reel-track qm-reel-right">
+          {% for item in moment_photos %}
+            {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+            <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}">
+              <div class="qm-reel-img">
+                <img src="{{ img_url }}" alt="{{ item.caption | default: 'Moment' }}" loading="lazy">
+              </div>
+              <figcaption>{{ item.caption }}</figcaption>
+            </figure>
+          {% endfor %}
+          {% for item in moment_photos %}
+            {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+            <figure class="qm-reel-card" data-qm-open-src="{{ img_url }}" aria-hidden="true">
+              <div class="qm-reel-img">
+                <img src="{{ img_url }}" alt="" loading="lazy">
+              </div>
+              <figcaption>{{ item.caption }}</figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="qm-reel-caption">REEL II &middot; MOMENTS &middot; HOVER TO PAUSE &middot; CLICK ANY FRAME TO VIEW</div>
     </div>
   </section>
 
@@ -293,8 +345,11 @@ nav_order: 6
         const src = el.getAttribute("data-qm-open-src");
         const match = plates.find((p) => p.getAttribute("data-qm-src") === src);
         if (match) {
-          match.style.display = "";
-          open(match);
+          visible = plates;
+          render(plates.indexOf(match));
+          lb.classList.add("is-open");
+          lb.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
         }
       });
     });

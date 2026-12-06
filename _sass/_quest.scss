@@ -242,6 +242,106 @@ html[data-theme="dark"] .qm-page {
   margin: 3rem 0;
 }
 
+/* Rolling Horizontal Gallery Ribbons (Hover to Pause, Edge-Fade Mask) */
+.qm-reel-wrap {
+  margin: 0.5rem 0;
+}
+
+.qm-reel-spaced {
+  margin-top: 2.75rem;
+}
+
+.qm-reel {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.qm-reel-track {
+  display: flex;
+  gap: 1.15rem;
+  width: max-content;
+  padding: 0.35rem 0;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.qm-reel-left {
+  animation: qm-roll-left 48s linear infinite;
+}
+
+.qm-reel-right {
+  animation: qm-roll-right 52s linear infinite;
+}
+
+@keyframes qm-roll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes qm-roll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.qm-reel-card {
+  width: 235px;
+  flex-shrink: 0;
+  margin: 0;
+  cursor: pointer;
+
+  figcaption {
+    font-family: var(--qm-serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.45rem;
+    padding: 0 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &:hover .qm-reel-img img {
+    transform: scale(1.04);
+  }
+}
+
+.qm-reel-img {
+  background: var(--qm-matte);
+  padding: 0.45rem;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+}
+
+.qm-reel-caption {
+  text-align: center;
+  font-family: var(--qm-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--global-text-color-light);
+  opacity: 0.78;
+  margin-top: 0.85rem;
+}
+
 /* 4. Curated Plates Gallery (Clean 900px alignment, ZERO clipping) */
 .qm-plates {
   padding: 3.5rem 0 3rem;
