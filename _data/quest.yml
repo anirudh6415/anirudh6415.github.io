@@ -1,0 +1,117 @@
+# =============================================================================
+# Quest Page Data (/others/)
+# =============================================================================
+# To add a new photo in the future:
+#   1. Drop the image into assets/img/others/
+#   2. Add an entry under `gallery:` below with:
+#        - file: your_photo.jpg
+#          category: travels   # choices: travels | moments | craft (or add new ones to `categories:`)
+#          caption: "Optional short caption shown on hover and in lightbox"
+#          featured: true      # optional — shows in the "Featured" filter & hero bento
+# =============================================================================
+
+categories:
+  - id: all
+    label: All
+  - id: featured
+    label: Highlights
+  - id: travels
+    label: Travels
+  - id: moments
+    label: Moments
+
+# Top 3 photos shown in the hero bento mosaic
+hero_photos:
+  - file: IMG-20240127-WA0002.jpg
+    alt: Highlight travel moment
+  - file: IMG-20240127-WA0008.jpg
+    alt: Captured moment
+  - file: IMG-20240127-WA0018.jpg
+    alt: Captured scene
+
+# Complete photo gallery — add new photos to the top or bottom anytime
+gallery:
+  - file: IMG-20240127-WA0002.jpg
+    category: travels
+    featured: true
+    caption: "On the move"
+  - file: IMG-20240127-WA0004.jpg
+    category: travels
+    caption: "Different horizons"
+  - file: IMG-20240127-WA0005.jpg
+    category: moments
+    featured: true
+    caption: "Caught in the moment"
+  - file: IMG-20240127-WA0006.jpg
+    category: travels
+    caption: "Along the way"
+  - file: IMG-20240127-WA0008.jpg
+    category: travels
+    featured: true
+    caption: "Light & perspective"
+  - file: IMG-20240127-WA0009.jpg
+    category: moments
+    caption: "Quiet details"
+  - file: IMG-20240127-WA0007.jpg
+    category: travels
+    caption: "City wanderings"
+  - file: IMG-20240127-WA0010.jpg
+    category: moments
+    featured: true
+    caption: "Unscripted"
+  - file: IMG-20240127-WA0011.jpg
+    category: travels
+    caption: "New paths"
+  - file: IMG-20240127-WA0017.jpg
+    category: moments
+    caption: "Everyday frames"
+  - file: IMG-20240127-WA0018.jpg
+    category: travels
+    featured: true
+    caption: "Golden hour"
+  - file: IMG-20240127-WA0019.jpg
+    category: moments
+    caption: "Stillness"
+  - file: IMG-20240127-WA0020.jpg
+    category: travels
+    caption: "Open skies"
+  - file: IMG-20240127-WA0021.jpg
+    category: moments
+    featured: true
+    caption: "Memories in pixels"
+  - file: IMG-20240127-WA0023.jpg
+    category: travels
+    caption: "Far from routine"
+  - file: IMG-20240127-WA0025.jpg
+    category: moments
+    caption: "Snapshot"
+  - file: IMG-20240127-WA0026.jpg
+    category: travels
+    caption: "Journey notes"
+  - file: IMG-20240127-WA0003.jpg
+    category: moments
+    caption: "Through my lens"
+  - file: IMG-20240127-WA0001.jpg
+    category: travels
+    caption: "First frames"
+  - file: IMG-20240127-WA0012.jpg
+    category: moments
+    caption: "Colors & contrast"
+  - file: IMG-20240127-WA0013.jpg
+    category: travels
+    caption: "Wandering"
+  - file: IMG-20240127-WA0014.jpg
+    category: moments
+    caption: "Pause & notice"
+  - file: IMG-20240127-WA0015.jpg
+    category: travels
+    caption: "Out & about"
+  - file: IMG-20240127-WA0016.jpg
+    category: moments
+    caption: "A moment kept"
+  - file: IMG-20240127-WA0024.jpg
+    category: travels
+    caption: "Perspectives"
+  - file: IMG-20240127-WA0028.jpg
+    category: moments
+    caption: "Captured"

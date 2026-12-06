@@ -9,278 +9,363 @@ nav_order: 6
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-{% assign all_photos = "IMG-20240127-WA0002.jpg,IMG-20240127-WA0004.jpg,IMG-20240127-WA0005.jpg,IMG-20240127-WA0006.jpg,IMG-20240127-WA0008.jpg,IMG-20240127-WA0009.jpg,IMG-20240127-WA0007.jpg,IMG-20240127-WA0010.jpg,IMG-20240127-WA0011.jpg,IMG-20240127-WA0017.jpg,IMG-20240127-WA0018.jpg,IMG-20240127-WA0019.jpg,IMG-20240127-WA0020.jpg,IMG-20240127-WA0021.jpg,IMG-20240127-WA0023.jpg,IMG-20240127-WA0025.jpg,IMG-20240127-WA0026.jpg,IMG-20240127-WA0003.jpg,IMG-20240127-WA0001.jpg,IMG-20240127-WA0012.jpg,IMG-20240127-WA0013.jpg,IMG-20240127-WA0014.jpg,IMG-20240127-WA0015.jpg,IMG-20240127-WA0016.jpg,IMG-20240127-WA0024.jpg,IMG-20240127-WA0028.jpg" | split: "," %}
+{% assign q = site.data.quest %}
+{% assign total_photos = q.gallery | size %}
+{% assign hero_first = q.hero_photos[0].file | prepend: 'assets/img/others/' | relative_url %}
 
-<div class="quest-page">
-  <!-- Hero / Editorial Opening -->
-  <section class="q-head">
-    <div class="q-head-left">
-      <div class="q-kicker">A PERSONAL JOURNAL &middot; LIFE BEYOND THE CODE</div>
-      <h1 class="q-title">Quest<em>.</em></h1>
-      <p class="q-lead">A peek into my life experiences &mdash; people, places, and moments in pixels.</p>
-      <p class="q-intro">
-        My journey has been shaped by diverse interests, unplanned conversations, and the curiosity to step outside familiar routines. Between building AI systems and exploring new cities, these are the stories and frames that keep me grounded.
-      </p>
-      <p class="q-note">the thread underneath all of it: how differently do we each perceive the same world?</p>
+<div class="qx-page">
+  <!-- 1. FULL-BLEED CINEMATIC HERO WITH INTERACTIVE BACKDROP SWITCHER -->
+  <section class="qx-hero qx-fullbleed" id="qx-hero">
+    <div class="qx-hero-bg" id="qx-hero-bg" style="background-image: url('{{ hero_first }}');"></div>
+    <div class="qx-hero-vignette"></div>
+
+    <div class="qx-hero-inner">
+      <div class="qx-hero-copy">
+        <div class="qx-badge-pill">
+          <span class="qx-pulse-dot"></span>
+          VISUAL JOURNAL &middot; {{ total_photos }} CAPTURED MOMENTS
+        </div>
+        <h1 class="qx-hero-title">
+          Life in <em>Motion.</em>
+        </h1>
+        <p class="qx-hero-lead">
+          Conversations with strangers across cities, a five-decade family legacy reimagined with data, and quiet moments captured through my lens.
+        </p>
+        <div class="qx-hero-actions">
+          <a href="#qx-exhibition" class="qx-btn-primary">
+            Explore Exhibition <i class="fa-solid fa-arrow-down"></i>
+          </a>
+          <a href="#qx-chapters" class="qx-btn-glass">
+            Read the Stories
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Backdrop Switcher Dock -->
+      <div class="qx-hero-dock" aria-label="Switch hero backdrop">
+        <span class="qx-dock-label">SCENE</span>
+        <div class="qx-dock-thumbs">
+          {% for hp in q.hero_photos limit: 3 %}
+            {% assign hp_url = hp.file | prepend: 'assets/img/others/' | relative_url %}
+            <button
+              type="button"
+              class="qx-dock-btn{% if forloop.first %} is-active{% endif %}"
+              data-qx-hero-src="{{ hp_url }}"
+              aria-label="Set hero scene {{ forloop.index }}"
+            >
+              <img src="{{ hp_url }}" alt="{{ hp.alt }}">
+            </button>
+          {% endfor %}
+        </div>
+      </div>
     </div>
-
-    <nav class="q-toc" aria-label="Quest sections">
-      <a href="#perspectives" class="q-toc-row">
-        <span class="q-toc-num">01</span>
-        <span class="q-toc-body">
-          <span class="q-toc-title">Perspectives</span>
-          <span class="q-toc-sub">Exploring cities through strangers&rsquo; eyes</span>
-        </span>
-      </a>
-      <a href="#family-business" class="q-toc-row">
-        <span class="q-toc-num">02</span>
-        <span class="q-toc-body">
-          <span class="q-toc-title">Make Fresh, Sell Fresh</span>
-          <span class="q-toc-sub">Data, packaging &amp; a five-decade family legacy</span>
-        </span>
-      </a>
-      <a href="#through-my-lens" class="q-toc-row">
-        <span class="q-toc-num">03</span>
-        <span class="q-toc-body">
-          <span class="q-toc-title">Through My Lens</span>
-          <span class="q-toc-sub">26 frames &middot; Memories in pixels captured by moments</span>
-        </span>
-      </a>
-      <a href="#off-the-clock" class="q-toc-row">
-        <span class="q-toc-num">04</span>
-        <span class="q-toc-body">
-          <span class="q-toc-title">Off the Clock</span>
-          <span class="q-toc-sub">Travels, painting, cooking &amp; reflections</span>
-        </span>
-      </a>
-    </nav>
   </section>
 
-  <!-- 01 · Perspectives -->
-  <section id="perspectives" class="q-section">
-    <div class="q-sec-head">
-      <span class="q-sec-badge">01</span>
+  <!-- 2. CHAPTER I: OVERLAPPING DUAL-PHOTO STORYTELLING -->
+  <section id="qx-chapters" class="qx-chapter qx-reveal">
+    <div class="qx-chapter-grid">
+      <div class="qx-photo-stack">
+        <div class="qx-stack-main" data-qx-open-src="{{ 'assets/img/others/IMG-20240127-WA0008.jpg' | relative_url }}">
+          <img src="{{ 'assets/img/others/IMG-20240127-WA0008.jpg' | relative_url }}" alt="Travel perspective" loading="eager">
+        </div>
+        <div class="qx-stack-float" data-qx-open-src="{{ 'assets/img/others/IMG-20240127-WA0018.jpg' | relative_url }}">
+          <img src="{{ 'assets/img/others/IMG-20240127-WA0018.jpg' | relative_url }}" alt="Golden hour frame" loading="eager">
+        </div>
+      </div>
+
+      <div class="qx-chapter-text">
+        <span class="qx-overline">CHAPTER I &middot; PERSPECTIVES</span>
+        <h2 class="qx-chapter-title">Seeing the World Through <em>Different Eyes</em></h2>
+        <blockquote class="qx-pullquote">
+          &ldquo;The difference in perception of reality among different people is the most fascinating thing.&rdquo;
+        </blockquote>
+        <p>
+          My journey through this life has been unique due to my diverse interests and passion. I love exploring the world through the eyes of people from different backgrounds &mdash; spending time with strangers in new cities during my travels and listening to their stories.
+        </p>
+        <p>
+          Those unscripted encounters taught me to examine every situation with greater depth and empathy, giving me a positive outlook even in times of despair.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CHAPTER II: FULL-BLEED DARK SHOWCASE BAND ("MAKE FRESH, SELL FRESH") -->
+  <section class="qx-dark-showcase qx-fullbleed qx-reveal">
+    <div class="qx-dark-glow" aria-hidden="true"></div>
+    <div class="qx-dark-inner">
+      <div class="qx-dark-header">
+        <span class="qx-overline qx-overline-light">CHAPTER II &middot; ENTREPRENEURSHIP &amp; DATA</span>
+        <h2 class="qx-slogan-display">
+          &ldquo;Make Fresh. <span>Sell Fresh.</span>&rdquo;
+        </h2>
+      </div>
+
+      <div class="qx-dark-grid">
+        <div class="qx-dark-story">
+          <p>
+            The challenges posed by the COVID pandemic became an unexpected opportunity to tap into my entrepreneurial spirit. Stepping into the shoes of my family&rsquo;s business &mdash; thriving for five decades &mdash; meant honoring the trust of my father&rsquo;s loyal customers while adapting fast.
+          </p>
+          <p>
+            Leveraging data analysis, I examined sales records from the past two years to pinpoint our highest-demand products, redesigned our packaging around freshness and quality, and united the team around a crisp standard. The result: stronger feedback from both customers and our team.
+          </p>
+        </div>
+
+        <div class="qx-kpi-grid">
+          <div class="qx-kpi-card">
+            <span class="qx-kpi-num">50+</span>
+            <span class="qx-kpi-label">Years of Family Legacy</span>
+          </div>
+          <div class="qx-kpi-card">
+            <span class="qx-kpi-num">24 mo</span>
+            <span class="qx-kpi-label">Sales Data Analyzed</span>
+          </div>
+          <div class="qx-kpi-card qx-kpi-wide">
+            <span class="qx-kpi-num">100%</span>
+            <span class="qx-kpi-label">Freshness-First Packaging &amp; Operations Pivot</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CURATED PHOTO EXHIBITION (WIDE BREAKOUT MASONRY + FILTERS + LIGHTBOX) -->
+  <section id="qx-exhibition" class="qx-exhibition qx-reveal">
+    <div class="qx-ex-head">
       <div>
-        <h2 class="q-sec-title">Perspectives</h2>
-        <span class="q-sec-note">conversations, cities &amp; detours</span>
+        <span class="qx-overline">CURATED GALLERY &middot; POWERED BY _data/quest.yml</span>
+        <h2 class="qx-ex-title">Memories in <em>Pixels</em></h2>
+      </div>
+
+      <div class="qx-ex-controls">
+        <div class="qx-filter-bar" role="group" aria-label="Filter exhibition">
+          {% for cat in q.categories %}
+            <button
+              type="button"
+              class="qx-filter-pill{% if forloop.first %} is-active{% endif %}"
+              data-qx-filter="{{ cat.id }}"
+            >
+              {{ cat.label }}
+            </button>
+          {% endfor %}
+        </div>
+
+        <div class="qx-mode-switch" role="group" aria-label="Switch layout">
+          <button type="button" class="qx-mode-btn is-active" data-qx-mode="masonry" title="Masonry Exhibition" aria-label="Masonry view">
+            <i class="fa-solid fa-grip-vertical"></i>
+          </button>
+          <button type="button" class="qx-mode-btn" data-qx-mode="grid" title="Clean Grid" aria-label="Grid view">
+            <i class="fa-solid fa-table-cells"></i>
+          </button>
+        </div>
       </div>
     </div>
 
-    <div class="q-story-grid">
-      <div class="q-print-wrap">
-        <figure class="q-print taped">
-          <img src="{{ 'assets/img/others/IMG-20240127-WA0002.jpg' | relative_url }}" alt="Captured travel moment" loading="eager">
-          <figcaption>frame 01a &mdash; seeing the familiar through new eyes</figcaption>
+    <div class="qx-masonry-wrap qx-mode-masonry" id="qx-gallery">
+      {% for item in q.gallery %}
+        {% assign img_url = item.file | prepend: 'assets/img/others/' | relative_url %}
+        <figure
+          class="qx-tile"
+          data-qx-cat="{{ item.category | default: 'moments' }}"
+          data-qx-featured="{% if item.featured %}true{% else %}false{% endif %}"
+          data-qx-src="{{ img_url }}"
+          data-qx-caption="{{ item.caption | default: '' | escape }}"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect {{ item.caption | default: 'photo' }}"
+        >
+          <img src="{{ img_url }}" alt="{{ item.caption | default: 'Captured moment' }}" loading="lazy">
+          <figcaption class="qx-tile-glass">
+            <span class="qx-tile-cap">{{ item.caption }}</span>
+            <span class="qx-tile-tag">{{ item.category }}</span>
+          </figcaption>
         </figure>
-      </div>
-
-      <div class="q-story-copy">
-        <div class="q-kicker">FEATURED REFLECTION</div>
-        <h3 class="q-story-heading">Seeing the world through different eyes</h3>
-        <p>
-          My journey through this life has been unique due to my diverse interests and passion. I love exploring the world through the eyes of people from different backgrounds. I enjoy spending time with strangers in the city during my travels and exploring the world in their eyes.
-        </p>
-        <p>
-          This has encouraged me to look at a situation with different perspectives and depth. I realized that the difference in perception of reality among different people is the most fascinating thing &mdash; and it helped me achieve a positive outlook even in times of despair.
-        </p>
-
-        <dl class="q-facts">
-          <div>
-            <dt>CURIOSITY</dt>
-            <dd>Listening to strangers&rsquo; stories while traveling</dd>
-          </div>
-          <div>
-            <dt>LENS</dt>
-            <dd>Multiple perspectives over single narratives</dd>
-          </div>
-          <div>
-            <dt>TAKEAWAY</dt>
-            <dd>Resilience &amp; a positive outlook in hard moments</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 · Make Fresh, Sell Fresh -->
-  <section id="family-business" class="q-section">
-    <div class="q-sec-head">
-      <span class="q-sec-badge">02</span>
-      <div>
-        <h2 class="q-sec-title">Make Fresh, Sell Fresh</h2>
-        <span class="q-sec-note">five decades, two years of data &amp; one pandemic pivot</span>
-      </div>
-    </div>
-
-    <div class="q-callout-card">
-      <div class="q-callout-meta">
-        <span class="q-pill">ENTREPRENEURSHIP</span>
-        <span class="q-dot">&middot;</span>
-        <span class="q-mono-small">FAMILY BUSINESS &middot; COVID-19 CHAPTER</span>
-      </div>
-      <h3 class="q-story-heading">Stepping into a five-decade legacy</h3>
-      <p>
-        The challenges posed by the COVID pandemic became an opportunity for me to tap into my entrepreneurial spirit. Stepping into the shoes of my family&rsquo;s business, which has thrived for five decades, was no small feat, especially as I navigated the expectations of my father&rsquo;s loyal customers.
-      </p>
-      <p>
-        I realized that success seldom comes easily &mdash; but it is possible to not only get beyond the obstacles, but also learn from them with the right attitude. Leveraging the power of data analysis, I examined sales data from the past two years and identified the most popular products. With a focus on freshness and quality, I developed a slogan, <strong>&ldquo;Make Fresh, Sell Fresh,&rdquo;</strong> and implemented new packaging techniques. This organized approach earned stronger feedback from both customers and our team.
-      </p>
-
-      <div class="q-stat-strip">
-        <div class="q-stat">
-          <span class="q-stat-val">50+ yrs</span>
-          <span class="q-stat-lbl">Family legacy</span>
-        </div>
-        <div class="q-stat">
-          <span class="q-stat-val">2 yrs</span>
-          <span class="q-stat-lbl">Sales data analyzed</span>
-        </div>
-        <div class="q-stat">
-          <span class="q-stat-val">Fresh</span>
-          <span class="q-stat-lbl">New packaging &amp; focus</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 · Through My Lens (Full-Bleed Marquee + Contact Sheet) -->
-  <section id="through-my-lens" class="q-section">
-    <div class="q-sec-head">
-      <span class="q-sec-badge">03</span>
-      <div>
-        <h2 class="q-sec-title">Through My Lens</h2>
-        <span class="q-sec-note">no filters, mostly &mdash; memories in pixels captured by moments</span>
-      </div>
-    </div>
-
-    <!-- Full-bleed filmstrip marquee -->
-    <div class="q-bleed">
-      <div class="q-marquee" aria-label="Featured photo strip">
-        <div class="q-marquee-track">
-          {% for photo in all_photos limit: 12 %}
-            <figure class="q-film-card">
-              <div class="q-sprockets" aria-hidden="true"></div>
-              <div class="q-film-frame">
-                <img src="{{ photo | prepend: 'assets/img/others/' | relative_url }}" alt="Life experience frame {{ forloop.index }}" loading="lazy">
-              </div>
-              <figcaption class="q-film-cap">
-                <span class="q-frame-id">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}A</span>
-                <span>MOMENT</span>
-              </figcaption>
-            </figure>
-          {% endfor %}
-          {% for photo in all_photos limit: 12 %}
-            <figure class="q-film-card" aria-hidden="true">
-              <div class="q-sprockets" aria-hidden="true"></div>
-              <div class="q-film-frame">
-                <img src="{{ photo | prepend: 'assets/img/others/' | relative_url }}" alt="" loading="lazy">
-              </div>
-              <figcaption class="q-film-cap">
-                <span class="q-frame-id">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}A</span>
-                <span>MOMENT</span>
-              </figcaption>
-            </figure>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="q-bleed-caption">26 FRAMES ON THE ROLL &middot; HOVER TO PAUSE &middot; CLICK ANY FRAME BELOW TO ZOOM</div>
-    </div>
-
-    <!-- Contact sheet grid of all 26 unique frames -->
-    <div class="q-kicker q-roll-kicker">FROM THE ROLL &middot; COMPLETE CONTACT SHEET (26 FRAMES)</div>
-    <div class="q-contact-grid">
-      {% for photo in all_photos %}
-        <div class="q-sheet-card">
-          <div class="q-sprockets" aria-hidden="true"></div>
-          <div class="q-sheet-head">
-            <span class="q-frame-id">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}A</span>
-          </div>
-          <div class="q-sheet-img">
-            {% assign photo_path = photo | prepend: 'assets/img/others/' %}
-            {% include figure.liquid path=photo_path class="img-fluid q-sheet-photo" zoomable=true loading="lazy" %}
-          </div>
-        </div>
       {% endfor %}
     </div>
   </section>
 
-  <!-- 04 · Off the Clock (Interactive Tabs + Closing) -->
-  <section id="off-the-clock" class="q-section q-closing-band">
-    <div class="q-sec-head">
-      <span class="q-sec-badge">04</span>
-      <div>
-        <h2 class="q-sec-title">Off the Clock</h2>
-        <span class="q-sec-note">tap one &mdash; things that keep me curious &amp; grounded</span>
-      </div>
+  <!-- 5. BEYOND THE SCREEN: 3 RICH VISUAL CARDS -->
+  <section class="qx-rituals qx-reveal">
+    <div class="qx-rituals-head">
+      <span class="qx-overline">CREATIVE RITUALS</span>
+      <h2 class="qx-ex-title">Beyond the <em>Screen</em></h2>
     </div>
 
-    <div class="q-tabs" role="tablist" aria-label="Personal interests">
-      <button class="q-tab is-active" type="button" role="tab" aria-selected="true" data-qtab="travels">
-        <span class="q-tab-letter">A</span> Travels &amp; People
-      </button>
-      <button class="q-tab" type="button" role="tab" aria-selected="false" data-qtab="painting">
-        <span class="q-tab-letter">B</span> Painting
-      </button>
-      <button class="q-tab" type="button" role="tab" aria-selected="false" data-qtab="cooking">
-        <span class="q-tab-letter">C</span> Cooking &amp; Baking
-      </button>
-      <button class="q-tab" type="button" role="tab" aria-selected="false" data-qtab="notes">
-        <span class="q-tab-letter">D</span> Notes &amp; Books
-      </button>
-    </div>
+    <div class="qx-ritual-grid">
+      <div class="qx-ritual-card qx-ritual-paint">
+        <div class="qx-ritual-icon"><i class="fa-solid fa-palette"></i></div>
+        <h3>Painting</h3>
+        <p>Working slowly with pigment, light, and texture &mdash; a quiet creative counterbalance to fast-moving AI systems.</p>
+      </div>
 
-    <div class="q-tab-panels">
-      <div class="q-panel is-active" data-qpanel="travels">
-        <ul class="q-star-list">
-          <li><span class="q-star">&#10022;</span> Wandering unfamiliar neighborhoods without a strict itinerary and letting conversations guide the day.</li>
-          <li><span class="q-star">&#10022;</span> Learning how differently people from diverse cultures interpret the exact same moment.</li>
-          <li><span class="q-star">&#10022;</span> Collecting unposed, honest frames that remind me how a place <em>felt</em>, not just how it looked.</li>
-        </ul>
+      <div class="qx-ritual-card qx-ritual-cook">
+        <div class="qx-ritual-icon"><i class="fa-solid fa-fire-burner"></i></div>
+        <h3>Cooking &amp; Baking</h3>
+        <p>Mindfulness in the rhythm of flavors, experimentation, and sharing something warm straight out of the oven.</p>
       </div>
-      <div class="q-panel" data-qpanel="painting">
-        <ul class="q-star-list">
-          <li><span class="q-star">&#10022;</span> Stepping away from screens and metrics to work slowly with color, light, and texture.</li>
-          <li><span class="q-star">&#10022;</span> Treating painting as a quiet practice in patience &mdash; where mistakes become part of the composition.</li>
-        </ul>
-      </div>
-      <div class="q-panel" data-qpanel="cooking">
-        <ul class="q-star-list">
-          <li><span class="q-star">&#10022;</span> Finding mindfulness in the rhythm of chopping, tasting, and adjusting flavors on the fly.</li>
-          <li><span class="q-star">&#10022;</span> Baking as both precision chemistry and comfort &mdash; sharing something warm with friends and family.</li>
-        </ul>
-      </div>
-      <div class="q-panel" data-qpanel="notes">
-        <ul class="q-star-list">
-          <li><span class="q-star">&#10022;</span> Reading across Kannada classics, thrillers, and history &mdash; explore my <a href="{{ '/books/' | relative_url }}">My Reads bookshelf &rarr;</a></li>
-          <li><span class="q-star">&#10022;</span> Keeping structured technical guides and notes in my <a href="https://anirudh-docs.gitbook.io/scrape-codebook" target="_blank" rel="noopener noreferrer">Scrape Codebook &rarr;</a></li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="q-ps">
-      <p class="q-ps-quote">&ldquo;Success seldom comes easily &mdash; but with the right attitude, every obstacle becomes something you learn from.&rdquo;</p>
-      <p class="q-ps-note">P.S. Thanks for stopping by this quieter corner of my site. <a href="{{ '/' | relative_url }}">&larr; Back to About</a></p>
+      <div class="qx-ritual-card qx-ritual-books">
+        <div class="qx-ritual-icon"><i class="fa-solid fa-book-open"></i></div>
+        <h3>Reads &amp; Codebook</h3>
+        <p>
+          Explore Kannada classics &amp; thrillers on <a href="{{ '/books/' | relative_url }}">My Reads &rarr;</a> or dive into my structured notes at
+          <a href="https://anirudh-docs.gitbook.io/scrape-codebook" target="_blank" rel="noopener noreferrer">Scrape Codebook &rarr;</a>
+        </p>
+      </div>
     </div>
   </section>
 </div>
 
+<!-- CINEMA-GRADE LIGHTBOX WITH THUMBNAIL RAIL -->
+<div class="qx-lightbox" id="qx-lightbox" aria-hidden="true" role="dialog" aria-label="Photo exhibition viewer">
+  <button type="button" class="qx-lb-close" id="qx-lb-close" aria-label="Close viewer">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <button type="button" class="qx-lb-arrow qx-lb-prev" id="qx-lb-prev" aria-label="Previous photo">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+  <div class="qx-lb-main">
+    <img id="qx-lb-img" src="" alt="">
+    <div class="qx-lb-meta">
+      <span id="qx-lb-cap"></span>
+      <span id="qx-lb-count"></span>
+    </div>
+  </div>
+  <button type="button" class="qx-lb-arrow qx-lb-next" id="qx-lb-next" aria-label="Next photo">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+</div>
+
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const tabs = document.querySelectorAll(".q-tab");
-    const panels = document.querySelectorAll(".q-panel");
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-qtab");
-        tabs.forEach((t) => {
-          t.classList.toggle("is-active", t === tab);
-          t.setAttribute("aria-selected", t === tab ? "true" : "false");
-        });
-        panels.forEach((p) => {
-          p.classList.toggle("is-active", p.getAttribute("data-qpanel") === target);
+    // 1. Interactive Hero Scene Switcher
+    const heroBg = document.getElementById("qx-hero-bg");
+    const dockBtns = document.querySelectorAll(".qx-dock-btn");
+    dockBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.getAttribute("data-qx-hero-src");
+        dockBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        heroBg.style.opacity = "0.25";
+        setTimeout(() => {
+          heroBg.style.backgroundImage = `url('${src}')`;
+          heroBg.style.opacity = "1";
+        }, 180);
+      });
+    });
+
+    // 2. Scroll Reveal Animations
+    const reveals = document.querySelectorAll(".qx-reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    // 3. Filterable Gallery + Layout Mode Switcher
+    const gallery = document.getElementById("qx-gallery");
+    const tiles = Array.from(document.querySelectorAll(".qx-tile"));
+    const filterPills = document.querySelectorAll(".qx-filter-pill");
+    const modeBtns = document.querySelectorAll(".qx-mode-btn");
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const filter = pill.getAttribute("data-qx-filter");
+        filterPills.forEach((p) => p.classList.toggle("is-active", p === pill));
+        tiles.forEach((tile) => {
+          const cat = tile.getAttribute("data-qx-cat");
+          const feat = tile.getAttribute("data-qx-featured") === "true";
+          const show = filter === "all" || (filter === "featured" ? feat : cat === filter);
+          tile.style.display = show ? "" : "none";
         });
       });
+    });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-qx-mode");
+        modeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        gallery.classList.toggle("qx-mode-masonry", mode === "masonry");
+        gallery.classList.toggle("qx-mode-grid", mode === "grid");
+      });
+    });
+
+    // 4. Cinema Lightbox
+    const lb = document.getElementById("qx-lightbox");
+    const lbImg = document.getElementById("qx-lb-img");
+    const lbCap = document.getElementById("qx-lb-cap");
+    const lbCount = document.getElementById("qx-lb-count");
+    let visibleTiles = [];
+    let activeIdx = 0;
+
+    function showSlide(idx) {
+      if (!visibleTiles.length) return;
+      activeIdx = (idx + visibleTiles.length) % visibleTiles.length;
+      const t = visibleTiles[activeIdx];
+      lbImg.src = t.getAttribute("data-qx-src");
+      lbImg.alt = t.getAttribute("data-qx-caption") || "Photo";
+      lbCap.textContent = t.getAttribute("data-qx-caption") || "";
+      lbCount.textContent = `${activeIdx + 1} / ${visibleTiles.length}`;
+    }
+
+    function openLightbox(tile) {
+      visibleTiles = tiles.filter((t) => t.style.display !== "none");
+      const idx = visibleTiles.indexOf(tile);
+      showSlide(idx >= 0 ? idx : 0);
+      lb.classList.add("is-open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("is-open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    tiles.forEach((tile) => {
+      tile.addEventListener("click", () => openLightbox(tile));
+      tile.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(tile);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-qx-open-src]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const src = el.getAttribute("data-qx-open-src");
+        const match = tiles.find((t) => t.getAttribute("data-qx-src") === src);
+        if (match) {
+          match.style.display = "";
+          openLightbox(match);
+        }
+      });
+    });
+
+    document.getElementById("qx-lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("qx-lb-prev").addEventListener("click", () => showSlide(activeIdx - 1));
+    document.getElementById("qx-lb-next").addEventListener("click", () => showSlide(activeIdx + 1));
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showSlide(activeIdx - 1);
+      if (e.key === "ArrowRight") showSlide(activeIdx + 1);
     });
   });
 </script>
