@@ -3,7 +3,7 @@ layout: default
 title: projects
 permalink: /projects/
 description: Selected work in machine learning, computer vision, and interactive visualization.
-nav: true
+nav: false
 nav_order: 3
 display_categories: [Personal, Academic]
 ---
