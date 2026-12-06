@@ -1,31 +1,11 @@
 ---
 ---
-@inproceedings{diagrams2026,
- title = {DIAGRAMS: A Review Framework for Reasoning-Level Attribution in Diagram QA},
- author = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Kumar, Tampu Ravi and Suri, Manan and Bommireddy, Raviteja and Manocha, Dinesh and Mathur, Puneet and Gupta, Vivek},
- booktitle = {Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)},
- year = {2026},
- url = {https://arxiv.org/abs/2605.00905},
-
- abbr = {ACL 2026},
- selected = {true},
- bibtex_show = {true},
-
- arxiv = {2605.00905},
- pdf = {https://arxiv.org/pdf/2605.00905},
- code = {https://github.com/CoRAL-ASU/diagrams},
- video = {https://www.youtube.com/watch?v=oli_ekuLYjo},
- website = {https://coral-lab-asu.github.io/diagrams/},
- preview = {diagrams.png},
-
- abstract = {Diagram question answering (Diagram QA) requires reasoning-level attribution that links each question-answer pair to all visual regions needed to derive the answer, rather than only the region containing the final response. Creating such structured evidence across diagrams, charts, maps, circuits, and infographics is time-consuming, and existing annotation tools tightly couple their interfaces to dataset-specific formats. We present DIAGRAMS, a lightweight, schema-driven review framework that decouples interface logic from dataset-specific JSON structures through an internal meta-schema and dataset adapters. Given an image and QA pair with optional candidate regions, the system performs QA-conditioned evidence selection and proposes the regions required for reasoning. When QA pairs or candidate regions are missing, it generates them and supports human verification and refinement. Across six Diagram QA datasets, model-suggested evidence achieves 85.39% precision and 75.30% recall against reviewer-final selections (micro-averaged). Human reviewers accept, edit, or reject each proposed region before export, which structurally limits over-reliance on AI proposals. We release a public demo and installable package to support dataset auditing, grounded supervision creation, and grounded evaluation.}
-}
-
 @inproceedings{dragon2026,
  title = {DRAGON: A Benchmark for Evidence-Grounded Visual Reasoning over Diagrams},
  author = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Kumar, Tampu Ravi and Najpande, Gaurav and Suri, Manan and Manocha, Dinesh and Mathur, Puneet and Gupta, Vivek},
  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
  year = {2026},
+ month = {dec},
  url = {https://arxiv.org/abs/2604.25231},
 
  abbr = {NeurIPS 2026},
@@ -41,6 +21,28 @@
  preview = {DRGAON-poster.png},
 
  abstract = {Diagram question answering (DQA) requires models to interpret structured visual representations such as charts, maps, infographics, circuit schematics, and scientific diagrams. Recent vision-language models (VLMs) often achieve high answer accuracy on these tasks, yet correct answers do not guarantee that models ground their reasoning in the diagram regions that support the prediction. We introduce DRAGON, a benchmark for evaluating evidence-grounded visual reasoning in diagrams. Given a diagram, a question, and the correct answer, a model must predict bounding boxes that correspond to the visual elements required to justify the answer. The DRAGON dataset contains 11,664 annotated question instances from six diagram QA datasets: ChartQA, Circuit-VQA, InfographicsVQA, MapIQ, MapWise, and AI2D, with a 2,445-instance test set carrying human-verified evidence annotations and a standardized evaluation framework. Our evaluation on recent VLMs reveals that even Claude Opus 4.6 achieves a Grounding IoU of only 23.8% on AI2D, showing that faithful visual grounding remains an open challenge.}
+}
+
+@inproceedings{diagrams2026,
+ title = {DIAGRAMS: A Review Framework for Reasoning-Level Attribution in Diagram QA},
+ author = {Kaniyar Narayana Iyengar, Anirudh Iyengar and Kumar, Tampu Ravi and Suri, Manan and Bommireddy, Raviteja and Manocha, Dinesh and Mathur, Puneet and Gupta, Vivek},
+ booktitle = {Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)},
+ year = {2026},
+ month = {jul},
+ url = {https://arxiv.org/abs/2605.00905},
+
+ abbr = {ACL 2026},
+ selected = {true},
+ bibtex_show = {true},
+
+ arxiv = {2605.00905},
+ pdf = {https://arxiv.org/pdf/2605.00905},
+ code = {https://github.com/CoRAL-ASU/diagrams},
+ video = {https://www.youtube.com/watch?v=oli_ekuLYjo},
+ website = {https://coral-lab-asu.github.io/diagrams/},
+ preview = {diagrams.png},
+
+ abstract = {Diagram question answering (Diagram QA) requires reasoning-level attribution that links each question-answer pair to all visual regions needed to derive the answer, rather than only the region containing the final response. Creating such structured evidence across diagrams, charts, maps, circuits, and infographics is time-consuming, and existing annotation tools tightly couple their interfaces to dataset-specific formats. We present DIAGRAMS, a lightweight, schema-driven review framework that decouples interface logic from dataset-specific JSON structures through an internal meta-schema and dataset adapters. Given an image and QA pair with optional candidate regions, the system performs QA-conditioned evidence selection and proposes the regions required for reasoning. When QA pairs or candidate regions are missing, it generates them and supports human verification and refinement. Across six Diagram QA datasets, model-suggested evidence achieves 85.39% precision and 75.30% recall against reviewer-final selections (micro-averaged). Human reviewers accept, edit, or reject each proposed region before export, which structurally limits over-reliance on AI proposals. We release a public demo and installable package to support dataset auditing, grounded supervision creation, and grounded evaluation.}
 }
 
 @inproceedings{interchart2025,
