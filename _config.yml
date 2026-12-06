@@ -98,7 +98,7 @@ navbar_fixed: true
 footer_fixed: false
 search_enabled: true
 socials_in_search: true
-posts_in_search: true
+posts_in_search: false
 bib_search: true
 
 # Dimensions
@@ -173,19 +173,20 @@ disqus_shortname: al-folio # put your disqus shortname
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
 # Optional: Set default categories and tags for posts from each source.
-external_sources:
-  - name: Paper Reading
-    posts:
-      - url: https://arxiv.org/abs/2404.19756
-        published_date: 2024-09-29
-  - name: medium.com
-    posts:
-      - url: https://medium.com/@akaniyar/tech-bits-bytes-doing-nothing-7abc4d4687d9
-        published_date: 2025-02-13
-  - name: medium.com
-    posts:
-      - url: https://medium.com/@akaniyar/the-recommendation-what-to-shop-42bd2bacc551
-        published_date: 2025-03-03
+# External sources (disabled since blog is hidden)
+# external_sources:
+#   - name: Paper Reading
+#     posts:
+#       - url: https://arxiv.org/abs/2404.19756
+#         published_date: 2024-09-29
+#   - name: medium.com
+#     posts:
+#       - url: https://medium.com/@akaniyar/tech-bits-bytes-doing-nothing-7abc4d4687d9
+#         published_date: 2025-02-13
+#   - name: medium.com
+#     posts:
+#       - url: https://medium.com/@akaniyar/the-recommendation-what-to-shop-42bd2bacc551
+#         published_date: 2025-03-03
 
 # -----------------------------------------------------------------------------
 # Newsletter
