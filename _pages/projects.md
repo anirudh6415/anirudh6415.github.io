@@ -8,10 +8,6 @@ nav_order: 3
 display_categories: [Personal, Academic]
 ---
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-
 {% assign all_projects = site.projects | where_exp: "p", "p.title != nil and p.title != ''" | sort: "importance" %}
 {% assign p_maryland = all_projects | where: "title", "Mapping Accident Trends and Patterns in Maryland" | first %}
 {% assign p_floral = all_projects | where: "title", "Superhero Floral Exhibit" | first %}
