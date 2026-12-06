@@ -1,9 +1,17 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+# "AJP":
+#   url: https://aapt.scitation.org/journal/ajp
+#   color: "#00369f"
 
-"PhysRev":
-  url: https://journals.aps.org/
+# "PhysRev":
+#   url: https://journals.aps.org/
 
-"Vision":
-  color: "#009f36"
+# "Vision":
+#   color: "#009f36"
+
+"EMNLP 2025":
+  url: "https://2025.emnlp.org/"
+  color: "#b04b4b"     
+
+"IJCNLP-AACL 2025":
+  url: "https://2025.aaclnet.org/"
+  color: "#3e62a6" 

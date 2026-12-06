@@ -1,13 +1,14 @@
 ---
 layout: book-shelf
-title: bookshelf
+title: My Reads
 permalink: /books/
-nav: false
+nav: true
+nav_order: 5
 collection: books
 ---
 
-> What an astonishing thing a book is. It's a flat object made from a tree with flexible parts on which are imprinted lots of funny dark squiggles. But one glance at it and you're inside the mind of another person, maybe somebody dead for thousands of years. Across the millennia, an author is speaking clearly and silently inside your head, directly to you. Writing is perhaps the greatest of human inventions, binding together people who never knew each other, citizens of distant epochs. Books break the shackles of time. A book is proof that humans are capable of working magic.
+> “Books are more than stories or facts—they’re milestones of who we were when we read them.”
 >
-> -- Carl Sagan, Cosmos, Part 11: The Persistence of Memory (1980)
+> Each entry here is more than just a title; it’s a moment in time. From detective thrillers to profound historical narratives, this shelf captures my evolving interests, thoughts, and emotions. Whether the book is currently keeping me company, resting on my “to-read” list, or has already left a lasting impact, it has earned its place in this quiet timeline of discovery and growth.
 
-## Books that I am reading, have read, or will read
+## Stories I'm Living With—Then, Now, and Next
