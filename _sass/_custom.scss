@@ -19,22 +19,27 @@ html[data-theme="dark"] {
   text-align: justify;
 }
 
-/* Social icons directly below profile picture on About page */
+/* About hero: align profile photo top with name & enlarge social icons */
+.about-hero .profile {
+  margin-top: 0;
+}
+
 .profile .profile-social {
   text-align: center;
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
 
   .contact-icons {
-    font-size: 1.8rem;
+    font-size: 2.35rem;
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.55rem;
   }
 
   .contact-note {
-    font-size: 0.8rem;
-    margin-top: 0.35rem;
+    font-size: 0.82rem;
+    margin-top: 0.4rem;
 
     p {
       margin-bottom: 0;
