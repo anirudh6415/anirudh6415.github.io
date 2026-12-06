@@ -12,13 +12,13 @@ body:has(.mr-page) {
   --mr-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --mr-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Light mode — Warm Linen Study Board */
-  --mr-board-bg: #f4efe6;
-  --mr-board-dot: rgba(120, 102, 78, 0.22);
-  --mr-hero-bg: #ede5d8;
-  --mr-ink: #1f1b16;
-  --mr-muted: #655b4e;
-  --mr-rule: rgba(90, 74, 54, 0.16);
+  /* Light mode — Clean White Canvas matching overall site */
+  --mr-board-bg: var(--global-bg-color);
+  --mr-board-dot: rgba(15, 23, 42, 0.09);
+  --mr-hero-bg: var(--global-bg-color);
+  --mr-ink: var(--global-text-color);
+  --mr-muted: var(--global-text-color-light);
+  --mr-rule: rgba(15, 23, 42, 0.12);
 
   /* Sticky note pastel papers (Light) */
   --mr-yellow-bg: #fef7d0;
@@ -64,8 +64,7 @@ html[data-theme="dark"] .mr-page {
 .mr-hero {
   margin-top: -2.2rem;
   padding: 3.25rem 0 2.25rem;
-  background: radial-gradient(circle at 86% 18%, rgba(217, 167, 90, 0.16), transparent 46%),
-    var(--mr-hero-bg);
+  background: var(--mr-hero-bg);
   border-bottom: 1px solid var(--mr-rule);
 }
 
